@@ -1,5 +1,14 @@
 This document shows how to set up and use the `LocalizeWithDefault<TResource>` service. The code is taken from the [ASP.NET Core LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp). The stages are:
 
+- [[1. Set up the .NET localization features]]
+- [[2. Set up the localization resource files]]
+- [[3. Register the LocalizeWithDefault<TResource> service]]
+- [[4. Get an instance of the `LocalizeWithDefault<TResource>` service]]
+- [[5. Using the `LocalizeWithDefault<TResource>` methods]]
+   - [[`LocalizeStringMessage` method]]
+   - [[`LocalizeStringMessage` method]]
+
+
 ### 1. Set up the .NET localization features
 
 The `LocalizeWithDefault<TResource>` service uses the .NET localization `IStringLocalizer<TResource>`, so you need to add extra code to your Program class. There are different ways to set this up. Here are the ASP.NET Core documentation for the various approaches:
@@ -9,7 +18,7 @@ The `LocalizeWithDefault<TResource>` service uses the .NET localization `IString
 
 NOTE: The LocalizedWebApp in this repo uses the "select on each HTTP request" approach - see [LocalizedWebApp `Program`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Program.cs) code, which has regions around the added code to set up localization.
 
-### 3. Set up the localization resource files
+### 2. Set up the localization resource files
 
 You need to add resource files to your application containing the **extra** languages / cultures you want to support. Here is a link to Microsoft's documentation about [resource files](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#resource-files). 
 
@@ -18,7 +27,7 @@ You need to add resource files to your application containing the **extra** lang
 
 _NOTE: You don't have to provide a resource file for the default culture you use in the `LocalizeWithDefault<TResource>` methods._
 
-### 4. Register the `LocalizeWithDefault<TResource>` service
+### 3. Register the `LocalizeWithDefault<TResource>` service
 
 You need to register the `LocalizeWithDefault<TResource>` service. This can be done by adding the code shown below to your application's  `Program`class. 
 
@@ -43,7 +52,7 @@ public LocalizeWithDefaultController(ILocalizeWithDefault<HomeController> locali
 
 There are two methods:
 
-#### LocalizeStringMessage method
+#### `LocalizeStringMessage` method
 
 This takes in a string message and is used where you don't have any dynamic values in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
 
@@ -59,7 +68,7 @@ public IActionResult StringMessage()
 ```
 
 
-#### LocalizeStringMessage method
+#### `LocalizeStringMessage` method
 
 This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be transalted, in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
 
