@@ -9,7 +9,7 @@ https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-t
    - [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#localizestringmessage-method)
    - [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#localizeformattedmessage-method)
 
-_NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using `LocalizeWithDefault<TResource>` service, and has examples of using `IStringLocalizer<TResource>` so you can see the differences._ 
+_NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using the `LocalizeWithDefault<TResource>` service, and has examples of using the `IStringLocalizer<TResource>` so you can see the differences between them._ 
 
 
 ### 1. Set up the .NET localization features
