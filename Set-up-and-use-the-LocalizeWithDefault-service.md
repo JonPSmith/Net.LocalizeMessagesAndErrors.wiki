@@ -5,9 +5,9 @@ This document shows how to set up and use the `LocalizeWithDefault<TResource>` s
 - [3. Register the LocalizeWithDefault<TResource> service](
 https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#3-register-the-localizewithdefaulttresource-service)
 - [4. Get an instance of the `LocalizeWithDefault<TResource>` service](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#4-get-an-instance-of-the-localizewithdefaulttresource-service)
-- [5. Using the `LocalizeWithDefault<TResource>` methods](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#5-using-the-localizewithdefaulttresource-methods)
-   - [[`LocalizeStringMessage` method]]
-   - [[`LocalizeFormattedMessage` method]]
+- [5. Using the `LocalizeWithDefault<TResource>` methods](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#5-using-the-localizewithdefaulttresource-methods):
+   - [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#localizestringmessage-method)
+   - [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#localizeformattedmessage-method)
 
 
 ### 1. Set up the .NET localization features
