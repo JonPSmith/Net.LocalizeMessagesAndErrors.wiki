@@ -8,7 +8,7 @@ The `LocalizeWithDefault<TResource>` service provides a [localization](https://l
 
 - ???
 
-### A `StatusGenericLocalizer` which return a status that contains localized errors/success messages
+### `StatusGenericLocalizer` containing error handling
 
 I have a library called called [`GenericServices.StatusGeneric`](https://github.com/JonPSmith/GenericServices.StatusGeneric) that provides a small, but powerful status handler. The `StatusGenericLocalizer` is provides the same features, but also provide localization of the errors/success messages. See
 
