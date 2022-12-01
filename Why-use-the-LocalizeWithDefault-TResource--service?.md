@@ -1,5 +1,0 @@
-One of users of my [AuthPermissions.AspNetCore](https://github.com/JonPSmith/AuthPermissions.AspNetCore) library (shortened to AuthP) asked for support for multiple languages – known as [Localization](https://learn.microsoft.com/en-us/dotnet/core/extensions/localization). Once I started looking at adding localization to the AuthP libraries I found the normal .NET localization approach didn't provide what I wanted. Some of the issues are general, like representing a message  by a string (e.g. "Index_Message") makes the code herder to understand, and some are specific to my AuthP library, like allowing developers to use a NuGet library without having to set up any localization.
-
-Here are two quick  
-
-https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/0c22b1af4a54e0de9d7129ffda985bdfa439f2a0/LocalizedWebApp/Controllers/StringLocalizerController.cs#L10L23
