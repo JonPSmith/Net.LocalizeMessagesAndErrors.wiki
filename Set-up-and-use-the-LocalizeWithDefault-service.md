@@ -1,12 +1,13 @@
 This document shows how to set up and use the `LocalizeWithDefault<TResource>` service. The code is taken from the [ASP.NET Core LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp). The stages are:
 
 - [1. Set up the .NET localization features](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service)
-- [[2. Set up the localization resource files]]
-- [[3. Register the LocalizeWithDefault<TResource> service]]
-- [[4. Get an instance of the `LocalizeWithDefault<TResource>` service]]
-- [[5. Using the `LocalizeWithDefault<TResource>` methods]]
+- [2. Set up the localization resource files](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#2-set-up-the-localization-resource-files)
+- [3. Register the LocalizeWithDefault<TResource> service](
+https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#3-register-the-localizewithdefaulttresource-service)
+- [4. Get an instance of the `LocalizeWithDefault<TResource>` service](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#4-get-an-instance-of-the-localizewithdefaulttresource-service)
+- [5. Using the `LocalizeWithDefault<TResource>` methods](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service#5-using-the-localizewithdefaulttresource-methods)
    - [[`LocalizeStringMessage` method]]
-   - [[`LocalizeStringMessage` method]]
+   - [[`LocalizeFormattedMessage` method]]
 
 
 ### 1. Set up the .NET localization features
@@ -68,7 +69,7 @@ public IActionResult StringMessage()
 ```
 
 
-#### `LocalizeStringMessage` method
+#### `LocalizeFormattedMessage` method
 
 This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be transalted, in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
 
