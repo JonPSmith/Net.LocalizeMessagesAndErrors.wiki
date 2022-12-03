@@ -1,7 +1,7 @@
 #### Articles
 
-- To come
+- Coming soon
 
 #### LocalizeWithDefault
-* [[Setup & use LocalizeWithDefault]]
+* [Setup & use LocalizeWithDefault](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Setup-&-use-LocalizeWithDefault)
 * [[How to access a localized message]]
