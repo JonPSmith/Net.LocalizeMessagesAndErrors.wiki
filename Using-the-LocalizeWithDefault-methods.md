@@ -1,8 +1,8 @@
 The `LocalizeWithDefault<TResource>`service has only two  
 
 
-- [`LocalizeStringMessage method](), which handles messages that don't have dynamic parts in the message, e.g. "Welcome"
-- [`LocalizeFormattedMessage` method](), which handles messages that have dynamic parts in the message, e.g. "The date is {DateTime.Now:d}"
+- [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizestringmessage-method), which handles messages that don't have dynamic parts in the message, e.g. "Welcome"
+- [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizeformattedmessage-method), which handles messages that have dynamic parts in the message, e.g. "The date is {DateTime.Now:d}"
 
 
 
