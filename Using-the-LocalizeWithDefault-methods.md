@@ -1,10 +1,9 @@
-The `LocalizeWithDefault<TResource>`service has only two  
+The `LocalizeWithDefault<TResource>`service has only two methods:
 
+- [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizestringmessage-method), which handles string messages, e.g. "Welcome"
+- [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizeformattedmessage-method), which handles messages dynamic message, e.g. "The date is {DateTime.Now:d}"
 
-- [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizestringmessage-method), which handles messages that don't have dynamic parts in the message, e.g. "Welcome"
-- [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizeformattedmessage-method), which handles messages that have dynamic parts in the message, e.g. "The date is {DateTime.Now:d}"
-
-
+_NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using the `LocalizeWithDefault<TResource>` service in the [`LocalizeWithDefaultController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs), which you can compare with .NET localization service, `IStringLocalizer<TResource>` in the [`StringLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/StringLocalizerController.cs) to see the differences between them._ 
 
 ### `LocalizeStringMessage` method
 
@@ -15,7 +14,7 @@ public IActionResult StringMessage()
 {
     return View((object)_localizer.LocalizeStringMessage(
         "ExampleMessage".MethodLocalizeKey(this), // creates a localizeKey of "StringMessage_ExampleMessage"
-        "en-US",                                  //defines the culture of the default message
+        "en",                                     //defines the culture of the default message
         "Hello from me!"                          //static Message, using string
     ));
 }
@@ -25,7 +24,7 @@ If you have a long string you can have multiple string, using `+` to concatenate
 
 ```c#
 var localizedMessage = _localizer.LocalizeStringMessage(
-   "ExampleMessage".MethodLocalizeKey(this), "en-US",
+   "ExampleMessage".MethodLocalizeKey(this), "en",
     "If you have a long message then you can " +
     "concatenate the strings with a +"); 
 ```
@@ -43,15 +42,16 @@ public IActionResult Index()
     return View((object)_localizer.LocalizeFormattedMessage(
         "ExampleMessage".MethodLocalizeKey(this),  //Creates a localizeKey of "Index_ExampleMessage"
         "en",                                      //Defines the culture of the default message
-        $"Localized via {nameOfService} service with culture '{cultureName}'." //Message with dynamic entries
+        //Message with dynamic entries
+        $"Localized via {nameOfService} service with culture '{cultureName}' on {DateTime.Now:M}." 
     ));
 }
 ```
 
-If you have a long string you can have multiple `FormattableString`s, then you can have multiple `FormattableString`s
+If you have a long string you can have multiple `FormattableString`s, then you can have multiple `FormattableString`s and the code will concatenate the Formatted data. 
 
 ```c#
 var localizedMessage = _localizer.LocalizeFormattedMessage(
-   "ExampleMessage".LocalizeFormattedMessage(this), "en-US",
+   "ExampleMessage".LocalizeFormattedMessage(this), "en",
     $"Localized via {nameOfService} service with culture ",
-    $"'{cultureName}' on date {DateTime.Now:d}"); 
+    $"'{cultureName}' on {DateTime.Now:M}"); 
