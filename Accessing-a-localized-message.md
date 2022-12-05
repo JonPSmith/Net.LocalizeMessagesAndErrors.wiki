@@ -24,10 +24,9 @@ public class LocalizeWithDefaultController : Controller
     public IActionResult StringMessage()
     {
         return View((object)_localizer.LocalizeStringMessage(
-            "ExampleMessage".MethodLocalizeKey(this),     //This creates a localizeKey of "StringMessage_ExampleMessage"
-            "en",                                      //This defines the culture of the default message
-            "Hello from me!" //static Message, using string
-        ));
+            "ExampleMessage".MethodLocalizeKey(this),
+            "en",
+            "Hello from me!"));
     }
 
     // other code left out
@@ -59,7 +58,7 @@ Here is a list of all of the methods and the type of localize key string they cr
 | `ClassMethodLocalizeKey` | `{className}_{methodName}_{localKey}` | produce a unique key across the whole application |
 | `MethodLocalizeKey`      | `{methodName}_{localKey}` | Useful if you have a Resource file per class | 
 | `ClassLocalizeKey`       | `{className}_{localKey}`  | Useful if you have the same message used in multiple places in the class |
-| `GlobalLocalizeKey`      | `{localKey}`              | Useful if you have the same message used in multiple places within the resource file |
+| `GlobalLocalizeKey`      | `{localKey}`              | Useful if you have the same message used in multiple places within one resource file |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
 
 #### Overriding extension method's class / method names by attributes
@@ -94,10 +93,10 @@ The extension methods create a [`LocalizeKeyClass`](https://github.com/JonPSmith
 I found out the hard way on adding localization to my very big [AuthPermissions.AspNetCore](https://github.com/JonPSmith/AuthPermissions.AspNetCore) library that using strings for the localize key was hard work and it was easy to create a non-unique localize key when I cut / paste code. And as I built this localization library I found other extra features that helped with debugging. Here is a list of benefits I have found.
 
 - It provides an easier and clearer way to create a unique Localize Key as the extension methods can automatically provide the class and method part of the Localize Key.
-- When the localized message is missing, or if the create of the localized message fails, then log included the class, method, and line number of where the localization method is called. That helps finding and fixing problems. 
+- When the localized message is missing, or if the create of the localized message fails, then its logged with extrae class, method, and line number of where the localization method is called also added. That helps finding and fixing problems. 
 - In your tests (and potentially in your application) you can log every `LocalizeWithDefault` localization and use this to:
     - Check that you have provided entries in the correct resource files.
     - Detect localize keys that have different message formats
-    - Personally I find looking though the logged localize key and Message helps me to check that I have correctly set the localization.
+    - Visually checking the logged localize key and Message to check that localization is correct. I have found a few mistakes this way.
 
 
