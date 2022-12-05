@@ -15,7 +15,7 @@ public IActionResult StringMessage()
 {
     return View((object)_localizer.LocalizeStringMessage(
         "ExampleMessage".MethodLocalizeKey(this), // creates a localizeKey of "StringMessage_ExampleMessage"
-        "en-US",                                     //defines the culture of the default message
+        "en-US",                                  //defines the culture of the default message
         "Hello from me!"                          //static Message, using string
     ));
 }
@@ -28,9 +28,9 @@ var localizedMessage = _localizer.LocalizeStringMessage(
    "ExampleMessage".MethodLocalizeKey(this), "en-US",
     "If you have a long message then you can " +
     "concatenate the strings with a +"); 
+```
 
-
-#### `LocalizeFormattedMessage` method
+### `LocalizeFormattedMessage` method
 
 This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be transalted, in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
 
