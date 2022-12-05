@@ -32,7 +32,7 @@ public class LocalizeWithDefaultController : Controller
     // other code left out
 ```
 
-### How to organize your resource files
+## How to organize your resource files
 
 In simple applications you might a localization resource file per ASP.NET Core controller, but once your application becomes bigger, say with different layers etc., you need to think how you should organize your resource files. The two extremes are listed below with their pros and cons:
 
@@ -45,11 +45,11 @@ In simple applications you might a localization resource file per ASP.NET Core c
 
 The `LocalizeWithDefault<TResource>` service supports either approaches because it uses extension methods (see next section) that makes is just as easy to create a unique localize keys at the method, class (or both) level. 
 
-### Creating localize keys via extension methods
+## Creating localize keys via extension methods
 
 The .NET localization code code uses a string for localize key, but when I build (and used!) the LocalizeWithDefault service I found that using extension methods to define the localize key had lots of advantages. I'll explain the benefits later after I have described the extension methods.
 
-#### List of localize key extension methods
+### List of localize key extension methods
 
 Here is a list of all of the methods and the type of localize key string they create: _NOTE: the `{localKey}` part is the string you provide to the extension method and is assumed to be unique within a class or method._
 
@@ -61,7 +61,7 @@ Here is a list of all of the methods and the type of localize key string they cr
 | `GlobalLocalizeKey`      | `{localKey}`              | Useful if you have the same message used in multiple places within one resource file |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
 
-#### Overriding extension method's class / method names by attributes
+## Overriding extension method's class / method names by attributes
 
 The Net.LocalizeMessagesAndErrors library contains attributes that can override the class or method names used by the extension methods. This is mainly useful to shorten the class's FullName to a shorter, but still unique, class part of the localize key. For instance on the AuthP’s [AuthRolesAdminService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) class has a FullName is:
 
@@ -80,7 +80,7 @@ public class AuthUsersAdminService : IAuthUsersAdminService
 
 The other attribute is `LocalizeSetMethodName`, which can change the name of the method part in the localize key extension methods. I don't use this attribute, but its there if someone needs it.
 
-#### The extra data that the extension methods hold
+## The extra data that the extension methods hold
 
 The extension methods create a [`LocalizeKeyClass`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizeKeyClass.cs) which has extra data on the class, method and line number (via [caller information attributes](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/caller-information)) of where the extension method was called from. This is used for:
 
@@ -88,7 +88,7 @@ The extension methods create a [`LocalizeKeyClass`](https://github.com/JonPSmith
 - If the creating of the message has a `FormatException`, then error log is created and it contains the class, method and line number to help you find the missing localization.
 - By replacing the `ILocalizeWithDefault` with a stub version in your tests, then you can obtain information on the localize key, message and where the extension method is called. I have a stub version that (optionally) writes all this information into a database, and also detects localize keys that have different message formats - see ??? [???].
 
-### Conclusion - the benefits of using extension methods to create the localize key
+## Conclusion - the benefits of using extension methods to create the localize key
 
 I found out the hard way on adding localization to my very big [AuthPermissions.AspNetCore](https://github.com/JonPSmith/AuthPermissions.AspNetCore) library that using strings for the localize key was hard work and it was easy to create a non-unique localize key when I cut / paste code. And as I built this localization library I found other extra features that helped with debugging. Here is a list of benefits I have found.
 
