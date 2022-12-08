@@ -8,3 +8,4 @@
 * [[Accessing a localized message]]
 
 ### StatusGenericLocalizer code
+* [[Introduction to StatusGenericLocalizer]]
