@@ -45,6 +45,16 @@ In simple applications you might a localization resource file per ASP.NET Core c
 
 The `LocalizeWithDefault<TResource>` service supports either approaches because it uses extension methods (see next section) that makes is just as easy to create a unique localize keys at the method, class (or both) level. 
 
+### Other options than using resource files
+
+.NET localization uses resource files, but you can [use an alternative source](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#use-a-custom-provider), such as:
+
+- @RickStrahl [Westwind.Globalization](https://github.com/RickStrahl/Westwind.Globalization)
+- @DarkLiKally [I18Next.Net](https://github.com/DarkLiKally/I18Next.Net)
+- @nuages-io [nuages-localization](https://github.com/nuages-io/nuages-localization)
+
+I'm not using or recommending these, but they might want to look at these.
+
 ## Creating localize keys via extension methods
 
 The .NET localization code code uses a string for localize key, but when I build (and used!) the LocalizeWithDefault service I found that using extension methods to define the localize key had lots of advantages. I'll explain the benefits later after I have described the extension methods.
