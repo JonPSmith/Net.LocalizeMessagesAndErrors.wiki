@@ -68,7 +68,7 @@ Here is a list of all of the methods and the type of localize key string they cr
 | `ClassMethodLocalizeKey` | `{className}_{methodName}_{localKey}` | produce a unique key across the whole application |
 | `MethodLocalizeKey`      | `{methodName}_{localKey}` | Useful if you have a Resource file per class | 
 | `ClassLocalizeKey`       | `{className}_{localKey}`  | Useful if you have the same message used in multiple places in the class |
-| `GlobalLocalizeKey`      | `{localKey}`              | Useful if you have the same message used in multiple places within one resource file |
+| `JustThisLocalizeKey`    | `{localKey}`              | This is useful if you have a message that is the same everywhere within the resource file, or you want to create your own localize key |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
 
 ## Overriding extension method's class / method names by attributes
