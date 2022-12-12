@@ -148,7 +148,7 @@ public class AuthUsersAdminService : IAuthUsersAdminService
    //Rest of the class left out
 ```
 
-The localize key in the [[1. Have the developer confirm that the class has a unique name]] section would now be "UsersAdmin_SomeMessage_ExampleMessage".
+The localize key in the [1 Have the developer confirm that the class has a unique name](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Accessing-a-localized-message#1-have-the-developer-confirm-that-the-class-has-a-unique-name) section would now be "UsersAdmin_SomeMessage_ExampleMessage".
 
 ## The extra data that the extension methods hold
 
