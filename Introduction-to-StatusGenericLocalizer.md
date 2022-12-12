@@ -3,7 +3,7 @@ Some years ago, I created a library called [`GenericServices.StatusGeneric`](htt
 A user of the AuthP library wanted support for multiple languages (known as [_localization_](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#make-the-apps-content-localizable), which means I had to create a version of the `GenericServices.StatusGeneric` that handles localization. This [Net.LocalizeMessagesAndErrors](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors) contains the code that implements the same features needed to support the `IStatusGeneric` /  `IStatusGeneric<TReturn>` interfaces but has extra code to localize any errors or messages that the status   
 
 
-## Quick look at the basic [`GenericServices.StatusGeneric`](https://github.com/JonPSmith/GenericServices.StatusGeneric)
+## Quick look at the basic `GenericServices.StatusGeneric` features
 
 This library allows you to create a _status_ which you can add / manage errors and also setup a message on it return to show to the user. Here are the key properties in the `IStatusGeneric`
 
@@ -19,7 +19,7 @@ This library allows you to create a _status_ which you can add / manage errors a
 
 _NOTE: The `GenericServices.StatusGeneric`'s [Readme file](https://github.com/JonPSmith/GenericServices.StatusGeneric#readme) shows show examples of how you might use this library in your code.
 
-## How does the StatusGenericLocalizer add localization?
+## How `StatusGenericLocalizer` adds localization
 
 To add localization to the AuthP library, then I had to create a new version of the original `GenericServices.StatusGeneric` library, but can localize the `Errors` strings and the `Message`. It hides the localization in the StatusGenericLocalizer code so that it can still return `IStatusGeneric` / `IStatusGeneric<T>` result. That stops me from having to change the code that used the original `IStatusGeneric` / `IStatusGeneric<T>` interfaces.
 
