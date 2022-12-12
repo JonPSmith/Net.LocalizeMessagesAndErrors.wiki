@@ -56,3 +56,7 @@ public IStatusGeneric CheckNull(string? month)
 ```
 
 _NOTE: Look at the [ExamplesOfStatusGenericsLoc](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/ServiceLayer/ExamplesOfStatusGenericsLoc.cs) for more examples of using the StatusGenericLocalizer and the `GenericServices.StatusGeneric`'s [Readme file](https://github.com/JonPSmith/GenericServices.StatusGeneric#readme) for the basics of using this type of status use._ 
+
+The StatusGenericLocalizer relies on the `ILocalizeWithDefault<TResource>` service which must be present. But the `ILocalizeWithDefault<TResource>` may or may not have the `IStringLocalizer<TResource>` service.
+- If the `IStringLocalizer<TResource>` service **isn't** registered to the DI, then the default message will be returned and no error log is created. It is assumed that not having a `IStringLocalizer<TResource>` service means you don't (yet) want localization.
+- If the `IStringLocalizer<TResource>` service **is** registered to the DI, then it will get the localized string from the resource files. If the resource file, or the entry in the file are missing the default message will be returned and warning will be logged.
