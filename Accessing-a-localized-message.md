@@ -53,15 +53,31 @@ The `LocalizeWithDefault<TResource>` service supports either approaches because 
 - @DarkLiKally [I18Next.Net](https://github.com/DarkLiKally/I18Next.Net)
 - @nuages-io [nuages-localization](https://github.com/nuages-io/nuages-localization)
 
-I'm not using or recommending these, but they might want to look at these.
+I'm not using or recommending these, but if you are looking to not use resource files this gives you an idea. _NOTE: using a database is likely to be slower than accessing a file._
 
-## Creating localize keys via extension methods
+## Creating localize keys
 
-The .NET localization code code uses a string for localize key, but when I build (and used!) the LocalizeWithDefault service I found that using extension methods to define the localize key had lots of advantages. I'll explain the benefits later after I have described the extension methods.
+To look up a localized message you need a string as the key to localized message (in the resource files this lookup string is called  `Name`, but in my code I call it the _localise key_). This localise key should be unique to the localized message. You just use string constants, e.g. "HelloMessage" for the localise key, but when I build (and used!) the LocalizeWithDefault service I found string constants were hard work and error prone. 
+
+My solution was to define a format that has three parts:
+
+- An optional {class} part which uses the `class` or `struct` that the localise key is created in.
+- An optional {method} part that uses the `member` (method, set/get, etc) that the localise key is created in.
+- A final string that the developer provides.
+
+_NOTE: the code and documentation refer to {class} and {method} because that's where they are usually used in, but as the definition of the {class} and {method} does cover other types and members._
+
+Here is an example of a localise key using all three parts:
+
+```
+StringLocalizerController_Index_ExampleMessage
+```
+
+This localize key format allows me to build extension methods that automatically provide the {class} and {method} where needed. Also the extension methods can capture extra data that helps with reporting errors and for checking the localize keys are unique, which is covered later.
 
 ### List of localize key extension methods
 
-Here is a list of all of the methods and the type of localize key string they create: _NOTE: the `{localKey}` part is the string you provide to the extension method and is assumed to be unique within a class or method._
+Here is a list of all of the methods and the type of localize key string they create: 
 
 | Extension method | produced localize key | Comment |
 | ------ | --------------------- | ------- |
@@ -69,7 +85,16 @@ Here is a list of all of the methods and the type of localize key string they cr
 | `MethodLocalizeKey`      | `{methodName}_{localKey}` | Useful if you have a Resource file per class | 
 | `ClassLocalizeKey`       | `{className}_{localKey}`  | Useful if you have the same message used in multiple places in the class |
 | `JustThisLocalizeKey`    | `{localKey}`              | This is useful if you have a message that is the same everywhere within the resource file, or you want to create your own localize key |
+| `LocalizeKeyBuilder`     | you control what parts are in the key | This is useful in a static class, where you can't use `this` to get the class type |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
+
+Here is an example of using 
+
+```c#
+"ExampleMessage".MethodLocalizeKey(this),
+```
+
+The advantages of using these extension 
 
 ## Overriding extension method's class / method names by attributes
 
