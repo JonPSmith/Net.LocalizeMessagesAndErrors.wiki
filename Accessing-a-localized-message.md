@@ -88,23 +88,58 @@ Here is a list of all of the methods and the type of localize key string they cr
 | `LocalizeKeyBuilder`     | you control what parts are in the key | This is useful in a static class, where you can't use `this` to get the class type |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
 
+_NOTE: If you are using a "resource file per class" approach, then you don't need the methods that provides a {class} part._
+
 Here is an example of using 
 
 ```c#
 "ExampleMessage".MethodLocalizeKey(this),
 ```
 
-The advantages of using these extension 
+The advantages of using these extension methods are:
 
-## Overriding extension method's class / method names by attributes
+- The methods fills in the {class} and {method} parts for you.
+- It easier to create a unique localize key.
+- Plus these extension methods obtain extra data for finding / checking localize key
 
-The Net.LocalizeMessagesAndErrors library contains attributes that can override the class or method names used by the extension methods. This is mainly useful to shorten the class's FullName to a shorter, but still unique, class part of the localize key. For instance on the AuthP’s [AuthRolesAdminService](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) class has a FullName is:
+But be aware that if you rename a class or method, then the localize key automatically changes, then you need to update the resource files' `Name` to match the new localize key string.
 
+
+### The balance between readable localize key and being unique.
+
+If you are using the {class} part in your localize keys, then you can either use:
+
+- The `FullName` of the class, which you can be certain it will be unique but long.
+- The `Name`, which is much shorter (and readable), but it might not be unique.
+
+For instance in my AuthP library I have a [`AuthRolesAdminService`](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/AuthPermissions/AdminCode/Services/AuthRolesAdminService.cs) class that need localized keys. But if I use the `FullName` of this `AuthRolesAdminService` class, then the {class} part of the localized key would be `AuthPermissions.AspNetCore.AuthPermissions.AdminCode.Services.AuthRolesAdminService`, which is very long. It also makes it harder to differentiate this from the two other services in the `...AdminCode.Services` folder.
+
+I have added two ways to produce unique keys that contain a {class} part which is shorter and easier to read.
+
+#### 1. Have the developer confirm that the class has a unique name
+
+I know that the `AuthRolesAdminService` name is unique in my applications (i.e. there are no other classes, structs etc/ in any projects / folders that has the  `AuthRolesAdminService` name). So I have added a parameter called `nameIsUnique` the methods that add a {class} part and if I set that to `true`, then it will use the `Name` of the class, and not the `FullName`. Here is the 
+
+```c#
+public class AuthUsersAdminService : IAuthUsersAdminService
+{
+   private readonly ILocalizeWithDefault<LocalizeResources> _localizeDefault;
+
+   //ctor left out
+
+   public string SomeMessage()
+   {
+      return _localizer.LocalizeStringMessage(
+            "ExampleMessage".ClassMethodLocalizeKey(this, true),
+            "en",
+            "Hello from me!"));
+      //The localise key string would be "AuthRolesAdminService_SomeMessage_ExampleMessage"
+   }
 ```
-AuthPermissions.AspNetCore.AuthPermissions.AdminCode.Services.AuthRolesAdminService
-```
 
-But if I put the LocalizeSetClassName attribute on the AuthRolesAdminService class as shown below, then the class part of the localize key to "UsersAdmin", which is shorter and easier to understand but still unique, because there project of that name.
+#### 2. Add an attribute to the class to define the {class} part
+ 
+If there is another class / struct than has the name, or you want a better {class} part, then you can add the [`LocalizeSetClassName` attribute](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizeSetClassNameAttribute.cs) as shown below.
 
 ```c#
 [LocalizeSetClassName("UsersAdmin")]
@@ -113,7 +148,7 @@ public class AuthUsersAdminService : IAuthUsersAdminService
    //Rest of the class left out
 ```
 
-The other attribute is `LocalizeSetMethodName`, which can change the name of the method part in the localize key extension methods. I don't use this attribute, but its there if someone needs it.
+The localize key in the [[1. Have the developer confirm that the class has a unique name]] section would now be "UsersAdmin_SomeMessage_ExampleMessage".
 
 ## The extra data that the extension methods hold
 
