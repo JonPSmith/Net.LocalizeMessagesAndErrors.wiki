@@ -43,7 +43,7 @@ In simple applications you might a localization resource file per ASP.NET Core c
    - Pros: One (big) localization resource file
    - Cons: Your localize keys have to be unique across the whole application.
 
-The `LocalizeWithDefault<TResource>` service supports either approaches because it uses extension methods (see next section) that makes is just as easy to create a unique localize keys at the method, class (or both) level. 
+The `LocalizeWithDefault<TResource>` service supports either approaches because it uses extension methods (see [Creating localize keys](#Creating localize keys) that makes is just as easy to create a unique localize keys at the method, class (or both) level. 
 
 ### Other options than using resource files
 
