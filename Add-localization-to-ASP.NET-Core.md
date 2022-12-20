@@ -1,3 +1,6 @@
+I found the 
+
+
 This document shows how to set up and use the `LocalizeWithDefault<TResource>` service. The code is taken from the [ASP.NET Core LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) (but  localization works in any sort of .NET application). The stages for a ASP.NET Core application are:
 
 - [1. Set up the .NET localization features](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Set-up-and-use-the-LocalizeWithDefault-service)
