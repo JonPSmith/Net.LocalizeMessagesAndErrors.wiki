@@ -7,56 +7,6 @@ A user of the of my library [AuthPermissions.AspNetCore](https://github.com/JonP
 
 It took me some time to design a library called [Net.LocalizeMessagesAndErrors](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors) that solves issues above (and more). Plus, using the library on my AuthP library (which has hundreds of errors / messages) provides lots feedback on the best design for the library. 
 
-## Example of using LocalizeWithDefault against .NET's Localization
-
-Below are two examples of how localize your application using two approaches, the `ILocalizeWithDefault<TResource>` and .NET's `IStringLocalizer<TResource>` service. Both provide the same result:
-
-- English: `Localized via IStringLocalizer service with culture 'en' on December 8.`
-- French: `Localisé via IStringLocalizer le service avec culture 'fr' sur 8 décembre.`
-
-_NOTE: Both approaches have to inject a service but they are identical apart from the type of the service, so I haven't shown that in the example. You can the actual code in [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) and [StringLocalizerController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/StringLocalizerController.cs)._
-
-### LocalizeWithDefault example
-
-```c#
-public IActionResult Index()
-{
-    var nameOfService = nameof(IStringLocalizer);
-    var cultureName = Thread.CurrentThread.CurrentUICulture.Name;
-
-    return View((object)_localizer.LocalizeFormattedMessage(
-        "ExampleMessage".MethodLocalizeKey(this),  //forms the key to the resource file
-        "en",                                      //defines the culture below
-        //This contains the default string, but also creates the correct key/format for the French version
-        $"Localized via {nameOfService} service with culture '{cultureName}' on {DateTime.Now:M}."
-    ));
-}
-```
-
-Using this approach:
-- You don't have to set up the resource file for your default culture, but you do need to add the French version into the French resource file. 
-- If you forget to add the French version in the resource file, then it will provide the default message (which the user can translate) and also add a log warning that the French version was missing.
-
-
-### The StringLocalizer example
-
-```c#
-public IActionResult Index()
-{
-    var nameOfService = nameof(IStringLocalizer);
-    var cultureName = Thread.CurrentThread.CurrentUICulture.Name;
-
-    return View((object)_localizer["Index_ExampleMessage", //This is key to the resource files 
-        nameOfService,  //These three lines provide the dynamic values to go in the localized return
-        cultureName,
-        DateTime.Now].Value);
-}
-```
-
-Using this approach:
-- You must set up both the English and French versions in the two resource files. 
-- If you forget to add the English and/or French versions in the resource file, then it will return the key, in this case "Index_ExampleMessage".
-
 ## The full list of the benefits of the LocalizeWithDefault approach
 
 Now that you have seen the two examples I can provide you with a longer list of LocalizeWithDefault's benefits.
