@@ -5,7 +5,7 @@
 ### General
 
 - [[Why I build this localization library?]]
-- [[Add localization to ASP.NET Core]]
+- [[Steps to localize your ASP.NET Core app]]
 
 ### LocalizeWithDefault service
 
