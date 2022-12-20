@@ -4,7 +4,7 @@ This library provides extra code to make it easier to support in different langu
 
 **See the sidebar on the right for more detailed documentation.**
 
-The key feature of this library is that it allows you to provide the text in your default language for every situation, and that will be provided if the user's culture matches your default language culture. However, if the user's culture doesn't match it will use the .NET's localization services to lookup your alternative language version for the user's culture. See this example below which will show a button called "Set string" if the user's culture is "en" (English), but would show "Définir la chaîne" if there culture is "fi" (French).
+The key feature of this library is that it allows you to provide the text in your default language. This makes it easier to understand the code because the text is there. In the example, taken from a ASP.NET Core View, the "Set string" is easy to see, which makes easier to understand the code.   
 
 ```html
 <button type="submit" class="btn btn-success">
@@ -12,11 +12,36 @@ The key feature of this library is that it allows you to provide the text in you
 </button>
 ```
 
+All the services in this library work the same:
+
+- If the user's culture matches the culture of your strings (defined at registration), then the default string is returned, e.g send back "Set string"
+- If the user's culture doesn't match the  default string culture, then the .NET's localization service is called to lookup your alternative language version in the correct resource file. 
+    - If the lookup succeeded, then the string would be returned, e.g. if the user's culture is "fi" (French), then it would return the string set, which in my case is "Définir la chaîne".
+    - If the lookup fails, then it returns the default string (e.g. "set String") and logs a warning with full information where that message / key was triggered. This is better that .NET's localization, which would return the key which might not be very informative. 
+
 The three parts of this library are:
 
 ### `ISimpleLocalizer` - good for simple / short messages
 
-This is aimed at adding messages into ASP.NET Core Views / Pages as shown above (see [CheckNull.cshtml](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Views/StatusGenericLocalizer/CheckNull.cshtml) for an example). 
+This is aimed at adding messages into ASP.NET Core Views / Pages. The code below comes from the [CheckNull.cshtml](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Views/StatusGenericLocalizer/CheckNull.cshtml) View and has two localized strings in the form.
+
+```html
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+
+        <label for="month">@(SimpleLocalizer.LocalizeString("Provide a string (can be null)", this))</label>
+        <input type="text" id="month" name="month">
+        <br><br>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success">
+                @(SimpleLocalizer.LocalizeString("Set string", this))
+            </button>
+        </div>
+    </div>
+</form>
+```
 
 `ISimpleLocalizer` is simple to use, but has a few limitations such as where the extra languages are stored.
 
