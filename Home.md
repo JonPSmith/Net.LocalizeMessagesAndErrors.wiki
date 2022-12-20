@@ -30,9 +30,10 @@ This is aimed at adding messages into ASP.NET Core Views / Pages. The code below
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="form-group">
 
-        <label for="month">@(SimpleLocalizer.LocalizeString("Provide a string (can be null)", this))</label>
+        <label for="month">
+            @(SimpleLocalizer.LocalizeString("Provide a string (can be null)", this))
+        </label>
         <input type="text" id="month" name="month">
-        <br><br>
 
         <div class="col-md-2">
             <button type="submit" class="btn btn-success">
