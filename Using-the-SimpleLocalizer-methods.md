@@ -44,4 +44,17 @@ _NOTE: the static version would look like this `SimpleLocalizer.StaticLocalizeFo
 
 ## How it finds messages in other languages
 
-The method's provide a message in the language (known as _default culture_) that is set when the localizers are registered.  But if the user's culture is different to the default culture, then the `ISimpleLocalizer` service will ask the .NET `IStringLocalizer<TResource>` to obtain the  
+The method's provide a message in the language (known as _default culture_) that is set when the localizers are registered.  But if the user's culture is different to the default culture, then the `ISimpleLocalizer` service will ask the .NET `IStringLocalizer<TResource>` to lookup the localized message held in the resource file. To do this it needs:
+
+1. A _resource class_ to define the group of resource files to look at. This is defined when you registered the `SimpleLocalizer`.
+2. The user's _culture_, which is provided by the .NET localization code, to define the other part of the resource file name.
+3. The _localize key_, which is provided by the `ISimpleLocalizer` methods, which is used to lookup the `Value` in the selected resource file.
+
+Parts 1 and 2 are already set, but the _localize key_ is created by the method using the message and an Prefix, in the form `{prefixName}(message)`. Here are some examples:
+
+- `SimpleLocalizer.LocalizeString("Provide a string (can be null)", this)` would create a localize key of `"SimpleLocalizer(Provide a string (can be null))"`.
+- `SimpleLocalizer.LocalizeFormatted($"Date is {DateTime.Now:M}", this)` would create a localize key of `SimpleLocalizer(Date is {0:M}.)"`.
+
+NOTE: The default prefix is `SimpleLocalizer`, but you can change this [when you register SimpleLocalizer](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Adding-this-library-to-a-ASP.NET-Core-app#adding-the-isimplelocalizer-as-a-service).
+
+  
