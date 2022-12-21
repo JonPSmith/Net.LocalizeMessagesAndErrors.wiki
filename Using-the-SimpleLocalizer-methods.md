@@ -26,3 +26,19 @@ The `ISimpleLocalizer` service two methods to localize / display a message in a 
 ```
 
 _NOTE: the static version would look like this `SimpleLocalizer.StaticLocalizeString("Hello!", typeof(MyStaticClass))`_
+
+
+### Localize a `FormattableString` message
+
+The `ISimpleLocalizer` service two methods to localize / display a message in a `FormattableString`: one for normal use and one to use in a static method where `this` isn't available. The non-static version is shown below.
+
+```html
+<div>
+    <a asp-action="Index">
+       @(SimpleLocalizer.LocalizeFormatted($"Back to {"StatusGenericLocalizer"} Home", this))
+    </a>
+</div>
+```
+
+_NOTE: the static version would look like this `SimpleLocalizer.StaticLocalizeFormatted($"Date is {DateTime.Now:M}", typeof(MyStaticClass))`_
+
