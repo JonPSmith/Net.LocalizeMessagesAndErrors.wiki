@@ -28,16 +28,10 @@ The StatusGenericLocalizer version does change the methods you use to create the
 ```c#
 public IStatusGeneric CheckNull(string? month)
 {
-    //The StatusGenericLocalizer constructor takes:
-    //<TResource>, which defines part of the resource file's name where the other languages are stored in
-    //param1: The culture of the message / errors within this method - in this case, generic English
-    //param2: An instance of the ILocalizeWithDefault<TResource> service
-    var status = new StatusGenericLocalizer<TResource>("en", _localizeDefault);
+    var status = new StatusGenericLocalizer<TResource>(_localizeDefault);
 
     //add error and return immediately
     if (month == null)
-        //You can return just an error message, but adding the property name will improve
-        //the error feedback in ASP.NET Core etc. (Note the use of the CamelToPascal method)
         return status.AddErrorString("NullParam".JustThisLocalizeKey(this), 
             "The input must not be null.", nameof(month).CamelToPascal());
 
@@ -45,12 +39,6 @@ public IStatusGeneric CheckNull(string? month)
     status.SetMessageString("Success".ClassMethodLocalizeKey(this, false), 
         "Successful completion.");
 
-    //If no errors were added then:
-    //- The Message contain the localized message you set.
-    //- HasErrors and IsValid properties are false and true respectively
-    //If there are errors then:
-    //- the Message has the format of "Failed with NN errors", but localized.
-    //- HasErrors and IsValid properties are true and false respectively
     return status;
 }
 ```
