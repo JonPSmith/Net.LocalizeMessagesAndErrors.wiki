@@ -70,3 +70,13 @@ var localizedMessage = _localizer.LocalizeFormattedMessage(
    "ExampleMessage".LocalizeFormattedMessage(this),
     $"Localized via {nameOfService} service with culture ",
     $"'{cultureName}' on {DateTime.Now:M}"); 
+```
+
+## How it finds messages in other languages
+
+The method's provide a message in the language (known as _default culture_) that is set when the localizers are registered.  But if the user's culture is different to the default culture, then the `IDefaultLocalizer<TResource>` service will ask the .NET `IStringLocalizer<TResource>` to lookup the localized message held in the resource file. To do this it needs:
+
+1. A _resource class_ to define the group of resource files to look at. This is defined by the `<TResource>` of the interface when obtaining the `IDefaultLocalizer<TResource>` service.
+2. The user's _culture_, which is provided by the .NET localization code, to define the other part of the resource file name.
+3. The _localize key_, which is provided by the the localize key extension methods, which are covered in [this section](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Accessing-a-localized-message#list-of-localize-key-extension-methods) of the [Accessing a localized message](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Accessing-a-localized-message) document.
+
