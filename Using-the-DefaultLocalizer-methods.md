@@ -1,20 +1,38 @@
-The `IDefaultLocalizer<TResource>`service has only two methods:
+The `IDefaultLocalizer<TResource>` service has only two methods:
 
 - [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-DefaultLocalizer-methods#localizestringmessage-method), which handles string messages, e.g. "Welcome"
 - [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-DefaultLocalizer-methods#localizeformattedmessage-method), which handles messages dynamic message, e.g. "The date is {DateTime.Now:d}"
 
 _NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using the `DefaultLocalizer<TResource>` service in the [`DefaultLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs), which you can compare with .NET localization service, `IStringLocalizer<TResource>` in the [`StringLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/StringLocalizerController.cs) to see the differences between them._ 
 
+## The DefaultLocalizer methods
+
+The `IDefaultLocalizer<TResource>` service has two methods which are described later, but first you need to get an instance of the service via dependency injection (DI). The code to obtain an instance of the service allows you to define the _resource class_ which will define what resource file groups that hold the messages in different languages. The code below (taken from the [DefaultLocalizerController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs) in this repro), shows creating an instance that uses the `HomeController` class as the resource class.
+
+```c#
+public class DefaultLocalizerController : Controller
+{
+    private readonly IDefaultLocalizer<HomeController> _localizer;
+
+    public DefaultLocalizerController(IDefaultLocalizer<HomeController> localizer)
+    {
+        _localizer = localizer;
+    }
+    //rest of the code left out
+```
+
+_NOTE: The `SimpleLocalizer` has one resource class, which is registered on startup, while the `DefaultLocalizer` can have many resource files._
+
 ### `LocalizeStringMessage` method
 
 This takes in a string message and is used where you don't have any dynamic values in your message. The code below shows an example using this method, taken from the [DefaultLocalizerController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs) in this repro.
 
-```
+```c#
 public IActionResult StringMessage()
 {
     return View((object)_localizer.LocalizeStringMessage(
-        "ExampleMessage".MethodLocalizeKey(this), // creates a localizeKey of "StringMessage_ExampleMessage"
-        "Hello from me!"                          //message in the default language
+        "ExampleMessage".MethodLocalizeKey(this),
+        "Hello from me!" //static Message, using string
     ));
 }
 ```
@@ -39,9 +57,8 @@ public IActionResult Index()
     var cultureName = Thread.CurrentThread.CurrentUICulture.Name;
 
     return View((object)_localizer.LocalizeFormattedMessage(
-        "ExampleMessage".MethodLocalizeKey(this),  //Creates a localizeKey of "Index_ExampleMessage"
-        //Message with dynamic entries
-        $"Localized via {nameOfService} service with culture '{cultureName}' on {DateTime.Now:M}." 
+        "ExampleMessage".MethodLocalizeKey(this),
+        $"Localized via {nameOfService} service with culture '{cultureName}' on {DateTime.Now:M}."
     ));
 }
 ```
