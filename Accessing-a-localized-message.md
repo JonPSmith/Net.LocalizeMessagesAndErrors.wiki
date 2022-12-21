@@ -87,12 +87,16 @@ Here is a list of all of the methods and the type of localize key string they cr
 | `LocalizeKeyBuilder`     | you control what parts are in the key | This is useful in a static class, where you can't use `this` to get the class type |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
 
-_NOTE: If you are using a "resource file per class" approach, then you don't need the methods that provides a {class} part._
-
-Here is an example of using 
+The code below is an example of one of these methods, in this example the localize key would be $"{methodname}_ExampleMessage".
 
 ```c#
-"ExampleMessage".MethodLocalizeKey(this),
+"ExampleMessage".MethodLocalizeKey(this) //The 'this' provides the class where you created the key 
+```
+
+There is also duplicate set of the extension methods listed above, but with `Static` on the front of the method name. These are there to use in static methods etc. where you can't provide a `this` value. Instead you can a type of a class, as shown in the code below 
+
+```c#
+"ExampleMessage".StaticMethodLocalizeKey(typepf(MyStaticClass))
 ```
 
 The advantages of using these extension methods are:
