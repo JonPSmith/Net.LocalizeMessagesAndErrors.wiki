@@ -1,5 +1,6 @@
-Adding the [Net.LocalizeMessagesAndErrors's](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors) `DefaultLocalizer` and `SimpleLocalizer` is done by two extension methods provided by the library. Here are the details of setting them up and how you can access their service
+Adding the [Net.LocalizeMessagesAndErrors's](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors) `DefaultLocalizer` and `SimpleLocalizer` is done by two extension methods provided by the library. Here are the details of registering these localizers on startup.
 
+Both localizers use the .NET localization `IStringLocalizer<TResource>` service to access languages different from the _default culture_ provided when registering the `IDefaultLocalizer<TResource>` service. Note that if you don't set up the .NET localization, the the localizers still work, but will always provides the default messages. This is useful if you are building a NuGet package that uses LocalizeMessagesAndErrors localizers, as the package will work without having to set up the .NET localization and resource files.
 
 ### Adding a `IDefaultLocalizer<TResource>` as a service
 
@@ -30,6 +31,4 @@ builder.Services.RegisterSimpleLocalizer<HomeController>(options => options.Pref
 ```
 
 **NOTE**: The `SimpleLocalizer` uses the `IDefaultLocalizer<>` settings, such as the `defaultCulture` and `supportedCultures`
-
-
 
