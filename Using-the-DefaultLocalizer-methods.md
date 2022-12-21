@@ -5,7 +5,7 @@ The `IDefaultLocalizer<TResource>` service has only two methods:
 
 _NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using the `DefaultLocalizer<TResource>` service in the [`DefaultLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs), which you can compare with .NET localization service, `IStringLocalizer<TResource>` in the [`StringLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/StringLocalizerController.cs) to see the differences between them._ 
 
-## The DefaultLocalizer methods
+### Getting an instance of the `IDefaultLocalizer<TResource>` service
 
 The `IDefaultLocalizer<TResource>` service has two methods which are described later, but first you need to get an instance of the service via dependency injection (DI). The code to obtain an instance of the service allows you to define the _resource class_ which will define what resource file groups that hold the messages in different languages. The code below (taken from the [DefaultLocalizerController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs) in this repro), shows creating an instance that uses the `HomeController` class as the resource class.
 
