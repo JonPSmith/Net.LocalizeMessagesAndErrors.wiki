@@ -1,13 +1,13 @@
-The `ILocalizeWithDefault<TResource>`service has only two methods:
+The `IDefaultLocalizer<TResource>`service has only two methods:
 
-- [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizestringmessage-method), which handles string messages, e.g. "Welcome"
-- [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizeformattedmessage-method), which handles messages dynamic message, e.g. "The date is {DateTime.Now:d}"
+- [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-DefaultLocalizer-methods#localizestringmessage-method), which handles string messages, e.g. "Welcome"
+- [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-DefaultLocalizer-methods#localizeformattedmessage-method), which handles messages dynamic message, e.g. "The date is {DateTime.Now:d}"
 
-_NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using the `LocalizeWithDefault<TResource>` service in the [`LocalizeWithDefaultController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs), which you can compare with .NET localization service, `IStringLocalizer<TResource>` in the [`StringLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/StringLocalizerController.cs) to see the differences between them._ 
+_NOTE: The [LocalizedWebApp](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/tree/main/LocalizedWebApp) in this repo contains an example of using the `DefaultLocalizer<TResource>` service in the [`DefaultLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs), which you can compare with .NET localization service, `IStringLocalizer<TResource>` in the [`StringLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/StringLocalizerController.cs) to see the differences between them._ 
 
 ### `LocalizeStringMessage` method
 
-This takes in a string message and is used where you don't have any dynamic values in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
+This takes in a string message and is used where you don't have any dynamic values in your message. The code below shows an example using this method, taken from the [DefaultLocalizerController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs) in this repro.
 
 ```
 public IActionResult StringMessage()
@@ -30,7 +30,7 @@ var localizedMessage = _localizer.LocalizeStringMessage(
 
 ### `LocalizeFormattedMessage` method
 
-This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be translated, in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
+This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be translated, in your message. The code below shows an example using this method, taken from the [DefaultLocalizerController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs) in this repro.
 
 ```c#
 public IActionResult Index()
