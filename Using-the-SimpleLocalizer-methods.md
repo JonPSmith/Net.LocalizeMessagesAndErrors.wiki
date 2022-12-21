@@ -42,3 +42,6 @@ The `ISimpleLocalizer` service two methods to localize / display a message in a 
 
 _NOTE: the static version would look like this `SimpleLocalizer.StaticLocalizeFormatted($"Date is {DateTime.Now:M}", typeof(MyStaticClass))`_
 
+## How it finds messages in other languages
+
+The method's provide a message in the language (known as _default culture_) that is set when the localizers are registered.  But if the user's culture is different to the default culture, then the `ISimpleLocalizer` service will ask the .NET `IStringLocalizer<TResource>` to obtain the  
