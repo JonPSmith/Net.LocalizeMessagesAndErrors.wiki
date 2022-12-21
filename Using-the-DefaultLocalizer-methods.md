@@ -1,4 +1,4 @@
-The `LocalizeWithDefault<TResource>`service has only two methods:
+The `ILocalizeWithDefault<TResource>`service has only two methods:
 
 - [`LocalizeStringMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizestringmessage-method), which handles string messages, e.g. "Welcome"
 - [`LocalizeFormattedMessage` method](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Using-the-LocalizeWithDefault-methods#localizeformattedmessage-method), which handles messages dynamic message, e.g. "The date is {DateTime.Now:d}"
