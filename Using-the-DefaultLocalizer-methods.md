@@ -74,7 +74,7 @@ var localizedMessage = _localizer.LocalizeFormattedMessage(
 
 ## How it finds messages in other languages
 
-The method's provide a message in the language (known as _default culture_) that is set when the localizers are registered.  But if the user's culture is different to the default culture, then the `IDefaultLocalizer<TResource>` service will ask the .NET `IStringLocalizer<TResource>` to lookup the localized message held in the resource file. To do this it needs:
+The method's take in a message in the language (known as _default culture_) that is set when the localizers are registered.  But if the user's culture is different to the default culture, then the `IDefaultLocalizer<TResource>` service will ask the .NET `IStringLocalizer<TResource>` to lookup the localized message held in the resource file. To do this it needs:
 
 1. A _resource class_ to define the group of resource files to look at. This is defined by the `<TResource>` of the interface when obtaining the `IDefaultLocalizer<TResource>` service.
 2. The user's _culture_, which is provided by the .NET localization code, to define the other part of the resource file name.
