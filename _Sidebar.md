@@ -8,9 +8,13 @@
 - [[Steps to localize your ASP.NET Core app]]
 - [[Adding this library to a ASP.NET Core app]]
 
-### LocalizeWithDefault service
+### SimpleLocalizer service
 
-* [[Using the LocalizeWithDefault methods]]
+* [[Using the SimpleLocalizer methods]]
+
+### DefaultLocalizer service
+
+* [[Using the DefaultLocalizer methods]]
 * [[Accessing a localized message]]
 
 ### StatusGenericLocalizer code
