@@ -14,8 +14,7 @@ public IActionResult StringMessage()
 {
     return View((object)_localizer.LocalizeStringMessage(
         "ExampleMessage".MethodLocalizeKey(this), // creates a localizeKey of "StringMessage_ExampleMessage"
-        "en",                                     //defines the culture of the default message
-        "Hello from me!"                          //static Message, using string
+        "Hello from me!"                          //message in the default language
     ));
 }
 ```
@@ -24,14 +23,14 @@ If you have a long string you can have multiple string, using `+` to concatenate
 
 ```c#
 var localizedMessage = _localizer.LocalizeStringMessage(
-   "ExampleMessage".MethodLocalizeKey(this), "en",
+   "ExampleMessage".MethodLocalizeKey(this),
     "If you have a long message then you can " +
     "concatenate the strings with a +"); 
 ```
 
 ### `LocalizeFormattedMessage` method
 
-This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be transalted, in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
+This takes in a `FormattableString` message and is used where you need to add dynamic values, which won't be translated, in your message. The code below shows an example using this method, taken from the [LocalizeWithDefaultController](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/LocalizeWithDefaultController.cs) in this repro.
 
 ```c#
 public IActionResult Index()
@@ -41,7 +40,6 @@ public IActionResult Index()
 
     return View((object)_localizer.LocalizeFormattedMessage(
         "ExampleMessage".MethodLocalizeKey(this),  //Creates a localizeKey of "Index_ExampleMessage"
-        "en",                                      //Defines the culture of the default message
         //Message with dynamic entries
         $"Localized via {nameOfService} service with culture '{cultureName}' on {DateTime.Now:M}." 
     ));
@@ -52,6 +50,6 @@ If you have a long string you can have multiple `FormattableString`s, then you c
 
 ```c#
 var localizedMessage = _localizer.LocalizeFormattedMessage(
-   "ExampleMessage".LocalizeFormattedMessage(this), "en",
+   "ExampleMessage".LocalizeFormattedMessage(this),
     $"Localized via {nameOfService} service with culture ",
     $"'{cultureName}' on {DateTime.Now:M}"); 
