@@ -27,7 +27,8 @@ You need to define the TypeParam in the method which is used to define the _Reso
 You can alter the prefix of the localize key using the options. The code below would 
 
 ```c#
-builder.Services.RegisterSimpleLocalizer<HomeController>(options => options.PrefixKeyString = "NewPrefix" );
+builder.Services.RegisterSimpleLocalizer<HomeController>(
+    options => options.PrefixKeyString = "NewPrefix" );
 ```
 
 **NOTE**: The `SimpleLocalizer` uses the `IDefaultLocalizer<>` settings, such as the `defaultCulture` and `supportedCultures`
