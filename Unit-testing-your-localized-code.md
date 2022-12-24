@@ -16,10 +16,10 @@ The code below, based on from the [`TestExamplesOfStatusGenericsLoc`](https://gi
 public void TestCheckNull_Success()
 {
     //SETUP
-    var stubDefaultLoc = new StubLocalizeWithDefault<HomeController>();
+    var stubDefaultLoc = new StubLocalizeWithDefault();
     Thread.CurrentThread.CurrentUICulture = new CultureInfo("en-GB");
 
-    var service = new ExamplesOfStatusGenericsLoc<HomeController>(stubDefaultLoc);
+    var service = new ExamplesOfStatusGenericsLoc(stubDefaultLoc);
 
     //ATTEMPT
     var status = service.CheckNull("123");
