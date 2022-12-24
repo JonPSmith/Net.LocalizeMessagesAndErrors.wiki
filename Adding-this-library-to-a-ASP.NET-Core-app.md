@@ -2,9 +2,9 @@ Adding the [Net.LocalizeMessagesAndErrors's](https://github.com/JonPSmith/Net.Lo
 
 Both localizers use the .NET localization `IStringLocalizer<TResource>` service to access languages different from the _default culture_ provided when registering the `IDefaultLocalizer<TResource>` service. Note that if you don't set up the .NET localization, the the localizers still work, but will always provides the default messages. This is useful if you are building a NuGet package that uses LocalizeMessagesAndErrors localizers, as the package will work without having to set up the .NET localization and resource files.
 
-### Adding a `IDefaultLocalizer<TResource>` as a service
+### Adding the `IDefaultLocalizer` service
 
-Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterDefaultLocalizer` extension method to register the `IDefaultLocalizer<>` service, as seen below.
+Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterDefaultLocalizer` extension method to register the `IDefaultLocalizer<>` and `IDefaultLocalizerFactory` services, as seen below.
 
 ```c#
 builder.Services.RegisterDefaultLocalizer("en", supportedCultures);
@@ -16,7 +16,7 @@ You have to add information for the two parameters:
 
 ### Adding the `ISimpleLocalizer` as a service
 
-Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterSimpleLocalizer` extension method to register the `ISimpleLocalizer` service, as seen below.
+Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterSimpleLocalizer` extension method to register the `ISimpleLocalizer<>` and `ISimpleLocalizerFactory` services, as seen below.
   
 ```c#
 builder.Services.RegisterSimpleLocalizer<HomeController>();
