@@ -17,7 +17,6 @@ public void TestCheckNull_Success()
 {
     //SETUP
     var stubDefaultLoc = new StubLocalizeWithDefault();
-    Thread.CurrentThread.CurrentUICulture = new CultureInfo("en-GB");
 
     var service = new ExamplesOfStatusGenericsLoc(stubDefaultLoc);
 
