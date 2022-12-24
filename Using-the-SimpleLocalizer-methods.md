@@ -5,15 +5,43 @@ The `ISimpleLocalizer` service has methods to localize messages using a `string`
 
 _NOTE: You can these being used in [this view](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Views/StatusGenericLocalizer/CheckNull.cshtml)._
 
-### Getting an instance of the `ISimpleLocalizer` service
+## Getting an instance of the `ISimpleLocalizer` service
 
-You can obtain an instance of the `ISimpleLocalizer` service via dependency injection (DI). The code below shows how to get an instance of the `ISimpleLocalizer` within a View, which is a typical use case.
+You can obtain an instance of the `ISimpleLocalizer` service via dependency injection (DI). There are two approaches.
+
+### Obtaining the registered `ISimpleLocalizer` service
+
+The SimpleLocalizer feature is designed to make it quick and easy to use. Therefore it provides a service that uses one resource file group. which is set up during the registering of this service (see [this section](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Adding-this-library-to-a-ASP.NET-Core-app#adding-the-isimplelocalizer-as-a-service) on how this works. The code below shows how to get an instance of the `ISimpleLocalizer` within a View, which is a typical use case.
 
 ```c#
 @inject ISimpleLocalizer SimpleLocalizer
 ```
 
 Because the _resource class_ and the _culture_ of the default messages are defined when the [localizers are registered](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Adding-this-library-to-a-ASP.NET-Core-app), then service contains these settings, which makes using the `ISimpleLocalizer` simple.
+
+### Obtaining `ISimpleLocalizer` service via the `ISimpleLocalizerFactory` service
+
+In some rare cases you might want to create a `ISimpleLocalizer` with a resource different to the one you set at registration time. Therefore there is a `ISimpleLocalizerFactory` service that will do that for you. The code below shows how you would obtain the normal `ISimpleLocalizer` (shown as `_normalSimpleLoc`) and via the `ISimpleLocalizerFactory` service (shown as `_createdSimpleLoc`).
+
+```c#
+{
+    public class TestController : Controller
+    {
+        private readonly ISimpleLocalizer _normalSimpleLoc;
+        private readonly ISimpleLocalizer _createdSimpleLoc;
+
+        public TestController(ISimpleLocalizer normalSimpleLoc,
+              ISimpleLocalizerFactory simplefactory)
+        {
+            _normalSimpleLoc = normalSimpleLoc;
+            _createdSimpleLoc = simplefactory.Create(typeof(TestController));
+        }       
+    // rest of code left out
+```
+
+## Using the `ISimpleLocalizer` service in your application
+
+The `ISimpleLocalizer` service has methods to show a string, where the content is static, or using `FormattableString` that let you provide dynamic parts, e.g. $"Date is {DateTime.Now:M}" 
 
 ### Localize a string message
 
