@@ -1,38 +1,63 @@
-If you are unit testing an application that uses `LocalizeWithDefault<TResource>` service, then is a very replacement class that returns the default messages. This is easier than building a tests that the .NET localization `IStringLocalizer<TResource>` service (but I still cover this at the end of this document). 
+This document defines different ways to unit test an application which uses the `ISimpleLocalizer` or `IDefaultLocalizer` services to localize the languages in the application. 
 
-_NOTE: Most of the time you don't care about testing the localization code because someone else has already checked that code, but sometimes you might want to check the resource files have the correct name / value in them. I don't cover that in this document._  
+The approaches in this document mainly _stubbing out_ the localization services (see [Use stubs to isolate parts of your application from each other for unit testing](https://learn.microsoft.com/en-us/visualstudio/test/using-stubs-to-isolate-parts-of-your-application-from-each-other-for-unit-testing) about stubbing) such that the default message is returned. This allows you to use the default messages in your tests without setting any resource files, which makes testing much easier.
 
-Here are the two approaches for unit testing  application that uses LocalizeWithDefault:
+## How to test code using the `ISimpleLocalizer` service
 
-- Use the [`StubLocalizeWithDefault`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/UnitTestingCode/StubLocalizeWithDefault.cs) class, which is simple and quick.
-- Use the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) class which logs all the localized messages created during your unit tests to a SQL Server database. Useful for getting the name / format of the messages you have to put in the resource files.
-
-## Using the `StubLocalizeWithDefault` class
-
-The code below, based on from the [`TestExamplesOfStatusGenericsLoc`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/UnitTests/TestExamplesOfStatusGenericsLoc.cs) class, which simply return the default messages.
+This library contains `ISimpleLocalizer` stub called [`StubSimpleLocalizer`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/UnitTestingCode/StubSimpleLocalizer.cs) which returns the default message, plus gives you access to the localize key. The code below shows you how you can use the `StubSimpleLocalizer` in your tests - in this case it gets the default message and the localize key.
 
 ```c#
 [Fact]
-public void TestCheckNull_Success()
+public void YourTest()
 {
     //SETUP
-    var stubDefaultLoc = new StubLocalizeWithDefault();
-
-    var service = new ExamplesOfStatusGenericsLoc(stubDefaultLoc);
+    var simpleLoc = new StubSimpleLocalizer();
 
     //ATTEMPT
-    var status = service.CheckNull("123");
+    var message = simpleLoc.LocalizeString("My message", this);
 
     //VERIFY
-    status.Message.ShouldEqual("Successful completion.");
+    message.ShouldEqual("My message");
+    simpleLoc.LastKeyData.LocalizeKey.ShouldEqual("SimpleLocalizer(My message)");
+}
+``` 
+
+## How to test code using the `IDefaultLocalizer` service
+
+You have two ways to provide a stub for the `IDefaultLocalizer` service. One is a basic stub class called [`StubDefaultLocalizer`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/UnitTestingCode/StubDefaultLocalizer.cs) and a more sophisticated stub called [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.Generic.cs) which can log detailed information on every message to a database. 
+
+
+### Using `StubDefaultLocalizer` stub
+
+The code below, based on from the [`TestLocalizeStringMessage`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/UnitTests/TestLocalizeStringMessage.cs) test class, which returns the default messages and also gives you access to the localize key.
+
+```c#
+[Fact]
+public void TestStubDefaultLocalizer()
+{
+    //SETUP
+    var defaultLoc = new StubDefaultLocalizer();
+
+    //ATTEMPT
+    var message = defaultLoc.LocalizeStringMessage(
+        "MyLocalizeKey".MethodLocalizeKey(this),
+        "My message");
+
+    //VERIFY
+    message.ShouldEqual("My message");
+    defaultLoc.LastKeyData.LocalizeKey.ShouldEqual(
+        "TestStubDefaultLocalizer_MyLocalizeKey");
 }
 ```
 
-The [`StubLocalizeWithDefault`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/UnitTestingCode/StubLocalizeWithDefault.cs) just returns the default messages in your code. The class is only has about 10 lines of code so its simple and fast and part of the [Net.LocalizeMessagesAndErrors](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors) library.
-
 ## Using the `StubLocalizeDefaultWithLogging` class
 
-This works exactly as the `StubLocalizeWithDefault` i.e it returns the default message, but at the same time it can write the full detail of the localized message, plus the places in your code where the message / localization key was created. The only downside is it will make the unit tests a little slower. Here is the truncated example of the logs (the full list of what is in the log can be found in the [LocalizedLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizedLog.cs) class)
+The the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) returns the default message, but logs the full information of the localization event. There are two forms of logging:
+
+- A list of every localization event during the instance of the stub exixts
+
+
+at the same time it can write the full details of the localized message, plus the places in your code where the message / localization key was created. The only downside is it will make the unit tests a little slower. Here is the truncated example of the logs (the full list of what is in the log can be found in the [LocalizedLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizedLog.cs) class)
 
 ![ExampleLoggingLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Images/ExampleLoggingLog.png) 
 
