@@ -18,7 +18,8 @@ public void YourTest()
 
     //VERIFY
     message.ShouldEqual("My message");
-    simpleLoc.LastKeyData.LocalizeKey.ShouldEqual("SimpleLocalizer(My message)");
+    simpleLoc.LastKeyData.LocalizeKey.ShouldEqual(
+       "SimpleLocalizer(My message)");
 }
 ``` 
 
@@ -52,21 +53,69 @@ public void TestStubDefaultLocalizer()
 
 ## Using the `StubLocalizeDefaultWithLogging` class
 
-The the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) returns the default message, but logs the full information of the localization event. There are two forms of logging:
+The the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) returns the default message, but logs the full information of the localization event (the full list of what is in the log can be found in the [LocalizedLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizedLog.cs) class, which has 9 parameters). There are two forms of logging:
 
-- A list of every localization event during the instance of the stub exixts
+- A list of every localization event during the instance of the stub exists. This is useful for adding extra tests on the localize key data.
+- Optionally (off by default) it can log the full localization information to a database. Depending how well your test coverage is, this can provide a detailed list of localize keys / messages which is useful when building your resource files. 
 
+**NOTE**: The `StubLocalizeDefaultWithLogging` isn't in the NuGet library because I didn't want the library to contain EF Core code. You need to copy the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) into your test project and add the [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport) NuGet packages.
 
-at the same time it can write the full details of the localized message, plus the places in your code where the message / localization key was created. The only downside is it will make the unit tests a little slower. Here is the truncated example of the logs (the full list of what is in the log can be found in the [LocalizedLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizedLog.cs) class)
+### `StubLocalizeDefaultWithLogging` list of logs
+
+The code below shows how to get the log of all the localized messages in a test via the stub's `List<LocalizedLog> Logs` parameter.
+
+```c#
+[Fact]
+public void TestStubLocalizeDefaultWithLogging_Logs()
+{
+    //SETUP
+    var stubLocalizer = new StubDefaultLocalizerWithLogging
+        ("en", GetType());
+
+    //ATTEMPT
+    stubLocalizer.LocalizeStringMessage(
+        "Test1".MethodLocalizeKey(this),
+        "Hello Earth");
+
+    //VERIFY
+    stubLocalizer.Logs.Count.ShouldEqual(1);
+    stubLocalizer.Logs[0].ActualMessage.ShouldEqual("Hello Earth");
+    stubLocalizer.Logs[0].LocalizeKey.ShouldEqual(
+        "TestStubLocalizeDefaultWithLogging_Logs_Test1");
+}
+```
+
+### `StubLocalizeDefaultWithLogging` log to database
+
+I find logging the detailed list of localize keys / messages when running my unit tests is very useful because it gives me the information for setting up the resource files containing the extra languages. The only downside is it will make the unit tests a little slower.
+
+#### Setting up the database logging
+
+You need to add a appsettings.json to your test project which a) provides the connection string of the database to log to, and b) the "SaveLocalizesToDb" must be true - see example below
+
+```json
+{
+  "ConnectionStrings": {
+    "LocalizationCaptureDb": "connection string to your database to log to"
+  },
+
+  "SaveLocalizesToDb": true
+}
+```
+
+### Reading the logs in the database
+
+There are various ways to look at the logs, including some code in the `StubLocalizeDefaultWithLogging`, but I mainly read the data via LINQPad or Azure Data Studio. The screenshot shows part of the localization via LINQPad.
 
 ![ExampleLoggingLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Images/ExampleLoggingLog.png) 
 
+### Built-in read and wipe methods
 
-This provides you with:
+Inside the `StubLocalizeDefaultWithLogging` class there are two methods:
 
-- The list of the Res
+- `ListLocalizationCaptureDb`, which will return all the entries in the database as a list of `LocalizedLog`s.
+- `WipeLocalizationCaptureDb`, which wipes all the entries from the database, which is useful if you want to look at the logs, as you can get duplicates if your code has changed.
 
+You don't need these methods as you can do the same with any database access code, but if you want to use these then have a look at the [`LocalizationCaptureCommands`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/UnitCommands/LocalizationCaptureCommands.cs), which are run normally because of the `[RunnableInDebugOnly]`
 
- 
-It also runs a check which sets the `SameKeyButDiffFormat` to true if it finds an existing entry with the same ResourceFile / LocalizeKey, but a different different message format. 
 
