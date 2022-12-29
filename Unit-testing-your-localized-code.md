@@ -60,7 +60,7 @@ The the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.Loca
 
 **NOTE**: The `StubLocalizeDefaultWithLogging` isn't in the NuGet library because I didn't want the library to contain EF Core code. You need to copy the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) into your test project and add the [EfCore.TestSupport](https://www.nuget.org/packages/EfCore.TestSupport) NuGet packages.
 
-### `StubLocalizeDefaultWithLogging` list of logs
+### a. `StubLocalizeDefaultWithLogging` list of logs
 
 The code below shows how to get the log of all the localized messages in a test via the stub's `List<LocalizedLog> Logs` parameter.
 
@@ -85,11 +85,11 @@ public void TestStubLocalizeDefaultWithLogging_Logs()
 }
 ```
 
-### `StubLocalizeDefaultWithLogging` log to database
+### b. `StubLocalizeDefaultWithLogging` log to database
 
 I find logging the detailed list of localize keys / messages when running my unit tests is very useful because it gives me the information for setting up the resource files containing the extra languages. The only downside is it will make the unit tests a little slower.
 
-#### Setting up the database logging
+#### b1. Setting up the database logging
 
 You need to add a appsettings.json to your test project which a) provides the connection string of the database to log to, and b) the "SaveLocalizesToDb" must be true - see example below
 
@@ -103,13 +103,13 @@ You need to add a appsettings.json to your test project which a) provides the co
 }
 ```
 
-### Reading the logs in the database
+#### b2. Reading the logs in the database
 
 There are various ways to look at the logs, including some code in the `StubLocalizeDefaultWithLogging`, but I mainly read the data via LINQPad or Azure Data Studio. The screenshot shows part of the localization via LINQPad.
 
 ![ExampleLoggingLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Images/ExampleLoggingLog.png) 
 
-### Built-in read and wipe methods
+### b3. Built-in read and wipe methods
 
 Inside the `StubLocalizeDefaultWithLogging` class there are two methods:
 
