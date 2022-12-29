@@ -1,6 +1,15 @@
 This document defines different ways to unit test an application which uses the `ISimpleLocalizer` or `IDefaultLocalizer` services to localize the languages in the application. 
 
-The approaches in this document mainly _stubbing out_ the localization services (see [Use stubs to isolate parts of your application from each other for unit testing](https://learn.microsoft.com/en-us/visualstudio/test/using-stubs-to-isolate-parts-of-your-application-from-each-other-for-unit-testing) about stubbing) such that the default message is returned. This allows you to use the default messages in your tests without setting any resource files, which makes testing much easier.
+The approaches in this document mainly _stubbing out_ the localization services (see [this Microsoft document](https://learn.microsoft.com/en-us/visualstudio/test/using-stubs-to-isolate-parts-of-your-application-from-each-other-for-unit-testing) about stubbing) such that the default message is returned. This allows you to use the default messages in your tests without setting any resource files, which makes testing much easier. Here is a list of the various types and approaches:
+
+- [How to test code using the `ISimpleLocalizer` service](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#how-to-test-code-using-the-isimplelocalizer-service)
+- [How to test code using the IDefaultLocalizer service](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#how-to-test-code-using-the-idefaultlocalizer-service)
+   - [a. StubLocalizeDefaultWithLogging list of logs](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#a-stublocalizedefaultwithlogging-list-of-logs)
+   - [b. StubLocalizeDefaultWithLogging log to database](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#b-stublocalizedefaultwithlogging-log-to-database)
+       - [b1. Setting up the database logging](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#b1-setting-up-the-database-logging)
+       - [b2. Reading the logs in the database](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#b2-reading-the-logs-in-the-database)
+       - [b3. Built-in read and wipe methods](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Unit-testing-your-localized-code#b3-built-in-read-and-wipe-methods)
+
 
 ## How to test code using the `ISimpleLocalizer` service
 
