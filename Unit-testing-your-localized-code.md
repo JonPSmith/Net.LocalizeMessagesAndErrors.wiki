@@ -100,7 +100,7 @@ public void TestStubLocalizeDefaultWithLogging_Logs()
 
 ### b. `StubLocalizeDefaultWithLogging` log to database
 
-I find logging the detailed list of localize keys / messages when running my unit tests is very useful because it gives me the information for setting up the resource files containing the extra languages. The only downside is it will make the unit tests a little slower.
+I find logging the detailed list of localize keys / messages when running my unit tests is very useful because it gives me the information for setting up the resource files containing the extra languages. The only downside is it will make the unit tests slower - in this library it takes ~1.5 seconds without logging to the database, but ~2 seconds with logging to the database. Thankfully you can turn the database logging on or off by setting the `SaveLocalizesToDb` to true or false respectively - see next section. 
 
 #### b1. Setting up the database logging
 
