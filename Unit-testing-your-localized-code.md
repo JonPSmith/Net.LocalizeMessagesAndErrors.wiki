@@ -62,7 +62,11 @@ public void TestStubDefaultLocalizer()
 
 ## Using the `StubLocalizeDefaultWithLogging` class
 
-The the [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) returns the default message, but logs the full information of the localization event (the full list of what is in the log can be found in the [LocalizedLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizedLog.cs) class, which has 9 parameters). There are two forms of logging:
+The [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.cs) returns the default message, but (optionally) logs the full information of the localization data to a database. This provides a quick way to look at the localized messages, and it can find certain problems.
+
+For each use of a DefaultLocalizer / SimpleLocalizer it shows the localize key, culture, the message and where the localised entry was created (the full list of what is in the log can be found in the [LocalizedLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizedLog.cs) class, which has 9 parameters). 
+
+There are two forms of logging:
 
 - A list of every localization event during the instance of the stub exists. This is useful for adding extra tests on the localize key data.
 - Optionally (off by default) it can log the full localization information to a database. Depending how well your test coverage is, this can provide a detailed list of localize keys / messages which is useful when building your resource files. 
@@ -117,6 +121,8 @@ You need to add a appsettings.json to your test project which a) provides the co
 There are various ways to look at the logs, including some code in the `StubLocalizeDefaultWithLogging`, but I mainly read the data via LINQPad or Azure Data Studio. The screenshot shows part of the localization via LINQPad.
 
 ![ExampleLoggingLog](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Images/ExampleLoggingLog.png) 
+
+_NOTE the PossibleErrors column, which will detect an existing entry with the same localise key, but the message has a different message / format._
 
 ### b3. Built-in read and wipe methods
 
