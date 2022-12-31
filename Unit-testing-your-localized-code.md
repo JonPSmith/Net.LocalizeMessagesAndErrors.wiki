@@ -129,7 +129,7 @@ _NOTE the PossibleErrors column, which will detect an existing entry with the sa
 Inside the `StubLocalizeDefaultWithLogging` class there are two methods:
 
 - `ListLocalizationCaptureDb`, which will return all the entries in the database as a list of `LocalizedLog`s.
-- `WipeLocalizationCaptureDb`, which wipes all the entries from the database, which is useful if you want to look at the logs, as you can get duplicates if your code has changed.
+- `WipeLocalizationCaptureDb`, which wipes all the entries from the database. If you want to get an overview of the localize data its best to wipe the database and then run all your unit tests. This will ensure you are looking at the latest localization state. 
 
 You don't need these methods as you can do the same with any database access code, but if you want to use these then have a look at the [`LocalizationCaptureCommands`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/UnitCommands/LocalizationCaptureCommands.cs), which are run normally because of the `[RunnableInDebugOnly]`
 
