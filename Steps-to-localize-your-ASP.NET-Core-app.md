@@ -4,6 +4,12 @@ I didn't find it obvious how to set up .NET localization in ASP.NET Core, so her
 2. [Configure middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#localization-middleware) which sets up what cultures you want to support, and ways to get the user's culture.
 3. [Add the resource files you need](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#resource-files) where each resource file that has a filename of `{typeof(TResource).{culture name of entries}.resx` 
 
+Here are some other articles that you might find useful too:
+
+- [Building Multilingual Applications in ASP.NET Core](https://www.ezzylearning.net/tutorial/building-multilingual-applications-in-asp-net-core) – excellent step-by-step article
+- [Localization in ASP.NET Core Web API](https://www.codeproject.com/Articles/5324504/Localization-in-ASP-NET-Core-Web-API) – another excellent step-by-step article (.NET 6)
+- [ASP.NET Core Localization Deep Dive](https://joonasw.net/view/aspnet-core-localization-deep-dive) – shows all the different localization parts
+
 **NOTE**: If you are using the `DefaultLocalizer` and `SimpleLocalizer` for all the localization, then you won't need a resource file for the _defaultCulture_ messages, as the strings / FormattableStrings used in these services already have the correct message.
 
 If you want examples of adding localization to an ASP.NET Core app, then have a look at:
