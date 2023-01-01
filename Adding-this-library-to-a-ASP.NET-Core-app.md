@@ -11,8 +11,18 @@ builder.Services.RegisterDefaultLocalizer("en", supportedCultures);
 ```
 You have to add information for the two parameters:
 
-1. `defaultCulture`, which sets the culture of the messages you provide. If the user's culture matches the `defaultCulture`, then the messages used with the DefaultLocalizer or SimpleLocalizer already contain the correct message.
-2. `supportedCultures`, which should contain the cultures your application supports. This list of supported cultures comes from the .NET localization setup (see [Configure middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#localization-middleware) code).  This makes sure that a warning is logged if a resource file/lookup fails on supported cultures (otherwise you could get lots of logs for cultures that you don't support. _NOTE: if you set the `supportedCultures` to null, then it will log a warning on any missing resource / lookup.
+#### 1. `defaultCulture` parameter
+
+This sets the culture of the messages you provide. If the user's culture matches the `defaultCulture`, then the messages used with the DefaultLocalizer or SimpleLocalizer already contain the correct message.
+
+#### 2. `supportedCultures` parameter
+
+This parameter is only used to control the warning is logged if a resource file/lookup fails on supported cultures. Here are the three options:
+
+1. You supply an array of culture names your app supports, e.g `new[] { "en", "fr" }`. This will only log a warning on these cultures. _NOTE: You can find this list from the .NET localization setup (see [Configure middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#localization-middleware) code)._ 
+2. You supply an empty array, e.g. `Array.Empty<string>()`. This means no warnings will be logged for fail lookups.
+3. You supply a `null`. This will log a ANY culture that either failed to lookup the key, or that culture isn't supported. This might get you some useful data on your users, but you might get a LOT of logs!
+
 
 ### Adding the `ISimpleLocalizer` as a service
 
