@@ -80,7 +80,7 @@ public IStatusGeneric StatusGenericWithResult(int year)
         return status.AddErrorString("NumberNegative".ClassMethodLocalizeKey(this, false),
             "The property should not be negative.", nameof(year).CamelToPascal());
 
-    return status; //otherwise it returns with the status.HasErrors property is false
+    return status;
 }
 ```
 
