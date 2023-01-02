@@ -1,6 +1,6 @@
 ### Articles
 
-- [The challenges this lib overcomes](https://www.thereformedprogrammer.net/improving-the-support-of-multiple-languages-in-net-applications/
+- [The challenges this lib overcomes](https://www.thereformedprogrammer.net/improving-the-support-of-multiple-languages-in-net-applications/)
 
 ### General
 
