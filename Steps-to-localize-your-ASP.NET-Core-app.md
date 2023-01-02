@@ -15,7 +15,8 @@ Here are some other articles that you might find useful too:
 If you want examples of adding localization to an ASP.NET Core app, then have a look at:
 
 - [The `Startup` in Microsoft's example code](https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/fundamentals/localization/sample/2.x/Localization/Startup.cs). Note this old, (netcoreapp2.1) but localization haven't changed.
-- [The `Program` in my .NET 6 example](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Program.cs) in the Net.LocalizeMessagesAndErrors repo.
+- [The `Program` in my .NET 6 example](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Program.cs) in the Net.LocalizeMessagesAndErrors repo. This uses the culture of the request to show English or French/
+- [The `Program` in Example1 app](https://github.com/JonPSmith/AuthPermissions.AspNetCore/blob/main/Example1.RazorPages.IndividualAccounts/Program.cs) in the AuthP repro. This uses a cookie to set the culture. You can select between English (default) and French. 
 
 
 
