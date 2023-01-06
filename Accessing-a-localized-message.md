@@ -33,7 +33,7 @@ public class DefaultLocalizerController : Controller
 
 ## How to organize your resource files
 
-In simple applications you might a localization resource file per ASP.NET Core controller, but once your application becomes bigger, say with different layers etc., you need to think how you should organize your resource files. The two extremes are listed below with their pros and cons:
+In simple applications you might have a localization resource file per ASP.NET Core controller, but once your application becomes bigger, say with different layers etc., you need to think how you should organize your resource files. The two extremes are listed below with their pros and cons:
 
 - One resource file per class:
    - Pros: Your localize keys only have to be unique within the class.
