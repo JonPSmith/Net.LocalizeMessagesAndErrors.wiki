@@ -2,7 +2,8 @@ I didn't find it obvious how to set up .NET localization in ASP.NET Core, so her
 
 1. [Configure localization](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#configure-localization) which sets up the localization services and the name of the folder that holds the _resource files_ (see step 3 later).  
 2. [Configure middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#localization-middleware) which sets up what cultures you want to support, and ways to get the user's culture.
-3. [Add the resource files you need](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#resource-files) where each resource file that has a filename of `{typeof(TResource).{culture name of entries}.resx` 
+3. Create a new class, or [use an existing class (e.g. `HomeController`)](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#make-the-apps-content-localizable) to define part of the resource files’ name - I refer to this class as _TResource_. These TResource classes must be in the ASP.NET Core project. 
+4. [Add the resource files you need](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#resource-files) where each resource file that has a filename of `{typeof(TResource).{culture name of entries}.resx` 
 
 I found the Microsoft document didn't have nice step-by-step section on how to setup localization in an ASP.NET Core app, here are some other articles that you might find useful:
 
