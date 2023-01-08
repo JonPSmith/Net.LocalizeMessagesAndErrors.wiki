@@ -93,7 +93,7 @@ public IActionResult Index()
 }
 ```
 
-If you have a long string you can have multiple `FormattableString`s, then you can have multiple `FormattableString`s and the code will concatenate the Formatted data. 
+If you have a long string you can have multiple `FormattableString`s and the code will concatenate the Formatted data. 
 
 ```c#
 var localizedMessage = _localizer.LocalizeFormattedMessage(
