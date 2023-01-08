@@ -27,19 +27,26 @@ public class DefaultLocalizerController : Controller
 
 ### Obtaining `IDefaultLocalizer` service via the `IDefaultLocalizerFactory` service
 
-If you many projects in your ASP.NET Core application the `IDefaultLocalizer<TResource>` doesn't work because the resource class has to be in the ASP.NET Core project (and other projects can't access that class). In these cases you need the `IDefaultLocalizerFactory` service to handle this case by creating an instance of the `IDefaultLocalizer` linked to the class in your ASP.NET Core project. The code below shows 
+If you many projects in your ASP.NET Core application the `IDefaultLocalizer<TResource>` doesn't work because the resource class has to be in the ASP.NET Core project (and other projects can't access that class). In these cases you need the `IDefaultLocalizerFactory` service to handle this case by creating an instance of the `IDefaultLocalizer` linked to the class in your ASP.NET Core project. 
+
+The code below shows how to pass the ASP.NET Core project’s resource class’s Type via some form or options and then using the IDefaultLocalizerFactory to obtain an IDefaultLocalizer instance linked to the correct resource file in the ASP.NET Core project 
 
 ```c#
+public class MyBackendCode 
 {
-    public class TestController : Controller
-    {
-        private readonly IDefaultLocalizer _createdDefaultLoc;
+    private readonly IDefaultLocalizer _defaultLocalizer;
 
-        public TestController(IDefaultLocalizerFactory factory)
-        {
-            _createdDefaultLoc = factory.Create(typeof(TestController));
-        }       
-    // rest of code left out
+    /// <summary>
+    /// ctor
+    /// </summary>
+    public MyBackendCode(MyOptions options,
+        IDefaultLocalizerFactory factory)
+    {
+        _localizeDefault = factory.Create(
+            options.BackendResourceType) 
+    }
+    //… rest of class left out
+}
 ```
 
 ## Using the `IDefaultLocalizer` service in your application
