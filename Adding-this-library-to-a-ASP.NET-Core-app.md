@@ -27,6 +27,8 @@ This parameter is only used to control the warning is logged if a resource file/
 ### Adding the `ISimpleLocalizer` as a service
 
 Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterSimpleLocalizer` extension method to register the `ISimpleLocalizer<>` and `ISimpleLocalizerFactory` services, as seen below.
+
+**NOTE**: _The `SimpleLocalizer` relies on the `IDefaultLocalizer<>` being registered and the `defaultCulture` and `supportedCultures` settings are taken from the `IDefaultLocalizer<>` service._
   
 ```c#
 builder.Services.RegisterSimpleLocalizer<HomeController>();
@@ -34,12 +36,12 @@ builder.Services.RegisterSimpleLocalizer<HomeController>();
 
 You need to define the TypeParam in the method which is used to define the _Resource class_. For instance, the registering code show above the `SimpleLocalizer` would use a `IDefaultLocalizer<HomeController>`, which defines part of the resource file's name.
 
-You can alter the prefix of the localize key using the options. The code below would 
+By default the localizer key with be of the form $"SimpleLocalizer({your message}), but you can alter the prefix of the localize key using the options. The code below would return a localizer key of $"NewPrefix({your message}).
 
 ```c#
 builder.Services.RegisterSimpleLocalizer<HomeController>(
     options => options.PrefixKeyString = "NewPrefix" );
 ```
 
-**NOTE**: The `SimpleLocalizer` uses the `IDefaultLocalizer<>` settings, such as the `defaultCulture` and `supportedCultures`
+If you set the `PrefixKeyString` to null, then the localize key will be the message, without a prefix and no brackets around the message.
 
