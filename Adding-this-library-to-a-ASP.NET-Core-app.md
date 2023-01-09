@@ -36,7 +36,7 @@ builder.Services.RegisterSimpleLocalizer<HomeController>();
 
 You need to define the TypeParam in the method which is used to define the _Resource class_. For instance, the registering code show above the `SimpleLocalizer` would use a `IDefaultLocalizer<HomeController>`, which defines part of the resource file's name.
 
-By default the localizer key with be of the form $"SimpleLocalizer({your message}), but you can alter the prefix of the localize key using the options. The code below would return a localizer key of $"NewPrefix({your message}).
+By default the localizer key with be of the form "SimpleLocalizer({your message})", but you can alter the prefix of the localize key using the options. The code below would return a localizer key of "NewPrefix({your message})".
 
 ```c#
 builder.Services.RegisterSimpleLocalizer<HomeController>(
