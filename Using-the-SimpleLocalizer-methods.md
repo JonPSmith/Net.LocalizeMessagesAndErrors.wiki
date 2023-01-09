@@ -63,7 +63,7 @@ The `ISimpleLocalizer` service two methods to localize / display a message in a 
 ```html
 <div>
     <a asp-action="Index">
-       @(SimpleLocalizer.LocalizeFormatted($"Back to {"StatusGenericLocalizer"} Home", this))
+       @(SimpleLocalizer.LocalizeFormatted($"Back to {Model.ControllerName} Home", this))
     </a>
 </div>
 ```
