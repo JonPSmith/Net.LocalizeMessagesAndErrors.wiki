@@ -26,9 +26,9 @@ This parameter is only used to control the warning is logged if a resource file/
 
 ### Adding the `ISimpleLocalizer` as a service
 
-Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterSimpleLocalizer` extension method to register the `ISimpleLocalizer<>` and `ISimpleLocalizerFactory` services, as seen below.
+_NOTE: The `SimpleLocalizer` relies on the `IDefaultLocalizer<>` being registered and the `defaultCulture` and `supportedCultures` settings are taken from the `IDefaultLocalizer<>` service._
 
-**NOTE**: _The `SimpleLocalizer` relies on the `IDefaultLocalizer<>` being registered and the `defaultCulture` and `supportedCultures` settings are taken from the `IDefaultLocalizer<>` service._
+Within the section of the `Program` class where services are registered to the .NET dependency injection stage you need to use the `RegisterSimpleLocalizer` extension method to register the `ISimpleLocalizer<>` and `ISimpleLocalizerFactory` services, as seen below.
   
 ```c#
 builder.Services.RegisterSimpleLocalizer<HomeController>();
