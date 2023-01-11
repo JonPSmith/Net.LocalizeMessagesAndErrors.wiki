@@ -16,15 +16,15 @@ StringLocalizerController_Index_ExampleMessage
 
 This localize key format allows me to build extension methods that automatically provide the {class} and {method} where needed. Also the extension methods can capture extra data that helps with reporting errors and for checking the localize keys are unique, which is covered later.
 
-### List of localize key extension methods
+## List of localize key extension methods
 
 Here is a list of all of the methods and the type of localize key string they create: 
 
 | Extension method | produced localize key | Comment |
 | ------ | --------------------- | ------- |
-| `ClassMethodLocalizeKey` | `{className}_{methodName}_{localKey}` | produce a unique key across the whole application |
-| `MethodLocalizeKey`      | `{methodName}_{localKey}` | Useful if you have a Resource file per class | 
-| `ClassLocalizeKey`       | `{className}_{localKey}`  | Useful if you have the same message used in multiple places in the class |
+| `ClassMethodLocalizeKey` | `{className}_`<br>`{methodName}_`<br>`{localKey}` | produce a unique key across the whole application |
+| `ClassLocalizeKey`       | `{className}_`<br>`{localKey}`  | Useful if you have the same message used in multiple places in the class |
+| `MethodLocalizeKey`      | `{methodName}_`<br>`{localKey}` | Useful if you have a Resource file per class | 
 | `JustThisLocalizeKey`    | `{localKey}`              | This is useful if you have a message that is the same everywhere within the resource file, or you want to create your own localize key |
 | `AlreadyLocalized`       | none | Tells the service that the message has already localized |
 
@@ -49,7 +49,7 @@ The advantages of using these extension methods are:
 But be aware, if you rename a class or method, then the localize key automatically changes, then you need to update the resource files' `Name` to match the new localize key string.
 
 
-### The balance between readable localize key and being unique.
+## The balance between readable localize key and being unique.
 
 If you are using the {class} part in your localize keys, then you can either use:
 
@@ -60,7 +60,7 @@ For instance in my AuthP library I have a [`AuthRolesAdminService`](https://gith
 
 I have added two ways to produce unique keys that contain a {class} part which is shorter and easier to read.
 
-#### 1. Have the developer confirm that the class has a unique name
+### 1. Have the developer confirm that the class has a unique name
 
 I know that the `AuthRolesAdminService` name is unique in my applications (i.e. there are no other classes, structs etc/ in any projects / folders that has the  `AuthRolesAdminService` name). So I have added a parameter called `nameIsUnique` the methods that add a {class} part and if I set that to `true`, then it will use the `Name` of the class, and not the `FullName`. Here is the 
 
@@ -80,7 +80,7 @@ public class AuthUsersAdminService : IAuthUsersAdminService
    }
 ```
 
-#### 2. Add an attribute to the class to define the {class} part
+### 2. Add an attribute to the class to define the {class} part
  
 If there is another class / struct than has the name, or you want a better {class} part, then you can add the [`LocalizeSetClassName` attribute](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/LocalizeSetClassNameAttribute.cs) as shown below.
 
