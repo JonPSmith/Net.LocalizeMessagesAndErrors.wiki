@@ -79,8 +79,19 @@ public class MyBackendCode
 
 _NOTE: The `ISimpleLocalizer` has its class added when registered, to keep things simple. But the `ISimpleLocalizer` does have a `ISimpleLocalizerFactory` service, so this service can access different resource file groups if you want to._
 
+## What happens when there is a missing resource files / entries
 
-# Other options than using resource files
+The .NET localization will return the localize key if no entry is found in the resource files. This typically doesn’t provide a good experience for the user. The DefaultLocalizer service can provide the default message which isn’t in the correct language, but easy for the user to translate.
+
+The other issue of missing resource files / entries is reporting. The NET localization does provide a `ResourceNotFound` parameter, which will be true if the localized message isn’t found, but if you want a log / event then you need to add that to each localization call. On the other hand, the DefaultLocalizer service provides a very detailed log – a example is shown below. 
+
+_The message with the localizeKey name of 'MissingResourceEntry_MissingEntry' 
+and culture of 'fr' was not found in the LocalizedWebApp.Resources.Controllers.HomeController' 
+resource. The message came from DefaultLocalizerController.MissingResourceEntry, line 38._
+
+This provides everything you need to correct this problem, including the class, method, and line number of where the localization came from.
+
+## Other options than using resource files
 
 .NET localization uses resource files, but you can [use an alternative source](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#use-a-custom-provider), such as:
 
