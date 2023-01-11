@@ -7,6 +7,7 @@
 - [[Why I build this localization library?]]
 - [[Steps to localize your ASP.NET Core app]]
 - [[Adding this library to a ASP.NET Core app]]
+- [[All about resource files]]
 - [[Unit testing your localized code]]
 
 ### SimpleLocalizer service
