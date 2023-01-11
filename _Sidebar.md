@@ -17,7 +17,7 @@
 ### DefaultLocalizer service
 
 * [[Using the DefaultLocalizer methods]]
-* [[Accessing a localized message]]
+* [[Creating DefaultLocalization localize keys]]
 
 ### StatusGenericLocalizer code
 * [[Introduction to StatusGenericLocalizer]]
