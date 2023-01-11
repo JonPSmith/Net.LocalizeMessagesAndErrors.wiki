@@ -1,64 +1,6 @@
-The .NET localization code uses a combination of three things:
+To look up a localized message you need a string as the key to localized message (in the resource files this lookup string is called  `Name`, but in my code I call it the _localise key_). This localise key should be unique to the localized message. 
 
-- A class, referred by the name `TResource`, who's `FullName` defines the first part of a resource file that holds the localized messages in a `Name` / `Value` dictionary-type lookup.
-- The culture of the language, e.g. `en-US`, is the last part of the filename, with the resource files ending with the `.resx`.
-- A string, referred to as _localize key_, which provides the `Name` to find the `Value`. (The `DefaultLocalizer<TResource>` uses extension methods to create the localize key - see later).
-
-Here is some code taken from the [LocalizedWebApp's `DefaultLocalizerController`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizedWebApp/Controllers/DefaultLocalizerController.cs) which show two of localization features.
-
-- The `TResource` is the `HomeController` in this example. This is used by all the controllers.
-- The code `"ExampleMessage".MethodLocalizeKey(this)` in the Action would generate a localize key string of "StringMessage_ExampleMessage".
-
-```c#
-public class DefaultLocalizerController : Controller
-{
-    private readonly IDefaultLocalizer<HomeController> _localizer;
-
-    publicDefaultLocalizerController(IDefaultLocalizer<HomeController> localizer)
-    {
-        _localizer = localizer;
-    }
-
-    // other code left out
-
-    public IActionResult StringMessage()
-    {
-        return View((object)_localizer.LocalizeStringMessage(
-            "ExampleMessage".MethodLocalizeKey(this),
-            "Hello from me!"));
-    }
-
-    // other code left out
-```
-
-## How to organize your resource files
-
-In simple applications you might have a localization resource file per ASP.NET Core controller, but once your application becomes bigger, say with different layers etc., you need to think how you should organize your resource files. The two extremes are listed below with their pros and cons:
-
-- One resource file per class:
-   - Pros: Your localize keys only have to be unique within the class.
-   - Cons:  You need to create lots of localization resource files.
-- One resource file per application: 
-   - Pros: One (big) localization resource file
-   - Cons: Your localize keys have to be unique across the whole application.
-
-The `DefaultLocalizer<TResource>` service supports both approaches because it uses extension methods (see [Creating localize keys](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/wiki/Accessing-a-localized-message#creating-localize-keys)) that makes is just as easy to create a unique localize keys at the method, class (or both) level. 
-
-### Other options than using resource files
-
-.NET localization uses resource files, but you can [use an alternative source](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#use-a-custom-provider), such as:
-
-- @RickStrahl [Westwind.Globalization](https://github.com/RickStrahl/Westwind.Globalization)
-- @DarkLiKally [I18Next.Net](https://github.com/DarkLiKally/I18Next.Net)
-- @nuages-io [nuages-localization](https://github.com/nuages-io/nuages-localization)
-
-I'm not using or recommending these, but if you are looking to not use resource files this gives you an idea. _NOTE: using a database is likely to be slower than accessing a file._
-
-## Creating localize keys
-
-To look up a localized message you need a string as the key to localized message (in the resource files this lookup string is called  `Name`, but in my code I call it the _localise key_). This localise key should be unique to the localized message. You just use string constants, e.g. "HelloMessage" for the localise key, but when I build (and used!) the DefaultLocalizer service I found string constants were hard work and error prone. 
-
-My solution was to define a format that has three parts:
+The .NET localization service uses string constant, e.g. "HelloMessage", to lookup the localized message in the resource file. But when I started localizing over 100 localized messages in five projects I found using string constant as the localize key was hard work and error prone. My solution was to define a format that has three parts:
 
 - An optional {class} part which uses the `class` or `struct` that the localise key is created in.
 - An optional {method} part that uses the `member` (method, set/get, etc) that the localise key is created in.
@@ -104,7 +46,7 @@ The advantages of using these extension methods are:
 - It easier to create a unique localize key.
 - Plus these extension methods obtain extra data for finding / checking localize key
 
-But be aware that if you rename a class or method, then the localize key automatically changes, then you need to update the resource files' `Name` to match the new localize key string.
+But be aware, if you rename a class or method, then the localize key automatically changes, then you need to update the resource files' `Name` to match the new localize key string.
 
 
 ### The balance between readable localize key and being unique.
@@ -164,7 +106,7 @@ The extension methods create a [`LocalizeKeyClass`](https://github.com/JonPSmith
 I found out the hard way on adding localization to my very big [AuthPermissions.AspNetCore](https://github.com/JonPSmith/AuthPermissions.AspNetCore) library that using strings for the localize key was hard work and it was easy to create a non-unique localize key when I cut / paste code. And as I built this localization library I found other extra features that helped with debugging. Here is a list of benefits I have found.
 
 - It provides an easier and clearer way to create a unique Localize Key as the extension methods can automatically provide the class and method part of the Localize Key.
-- When the localized message is missing, or if the create of the localized message fails, then its logged with extrae class, method, and line number of where the localization method is called also added. That helps finding and fixing problems. 
+- When the localized message is missing, or if the create of the localized message fails, then its logged with extra class, method, and line number of where the localization method is called also added. That helps finding and fixing problems. 
 - In your tests (and potentially in your application) you can log every `DefaultLocalizer` localization and use this to:
     - Check that you have provided entries in the correct resource files.
     - Detect localize keys that have different message formats
