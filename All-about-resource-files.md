@@ -80,3 +80,12 @@ public class MyBackendCode
 _NOTE: The `ISimpleLocalizer` has its class added when registered, to keep things simple. But the `ISimpleLocalizer` does have a `ISimpleLocalizerFactory` service, so this service can access different resource file groups if you want to._
 
 
+# Other options than using resource files
+
+.NET localization uses resource files, but you can [use an alternative source](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/localization#use-a-custom-provider), such as:
+
+- @RickStrahl [Westwind.Globalization](https://github.com/RickStrahl/Westwind.Globalization)
+- @DarkLiKally [I18Next.Net](https://github.com/DarkLiKally/I18Next.Net)
+- @nuages-io [nuages-localization](https://github.com/nuages-io/nuages-localization)
+
+I'm not using or recommending these, but if you are looking to not use resource files this gives you an idea. _NOTE: using a database is likely to be slower than accessing a file._
