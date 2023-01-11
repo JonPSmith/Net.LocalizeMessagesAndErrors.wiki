@@ -1,4 +1,4 @@
-_Resource files_ hold the messages you have in your application, where each resource file has the language's (known as _culture_) name of the language the it contains.  The resource files have entries containing two columns called `Name` (which I call the _localize key_) and `Value` which holds your message in the correct language. The Name / Value entries in the resource files works like a dictionary, with the `Name` being the key.
+Resource files hold your messages you use in your application in different languages. The resource files have entries containing two columns called `Name` (which I call the _localize key_) and `Value` which holds your message in the correct language. The Name / Value entries in the resource files works like a dictionary, with the `Name` being the key.
 
 These resource files must be in the ASP.NET Core project, most often in a folder, and the name of each resource file and is defined by three sections:
 
