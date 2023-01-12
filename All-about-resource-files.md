@@ -2,7 +2,7 @@ Resource files hold your messages you use in your application in different langu
 
 These resource files must be in the ASP.NET Core project, most often in a folder, and the name of each resource file and is defined by three sections:
 
-1. The TResource class’s full name defines the first part of a resource file that holds the localized messages in a Name / Value dictionary-type lookup.
+1. A class, known as a _TResource_ class, defines the first part of a resource filename. These TResource classes must be in the ASP.NET Core project. 
 2. The culture of the language, e.g. en-US, is the last part of the filename, 
 3. The resource files have the .resx extension.
 
