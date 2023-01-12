@@ -24,18 +24,17 @@ Because the _resource class_ and the _culture_ of the default messages are defin
 In some rare cases you might want to create a `ISimpleLocalizer` with a resource different to the one you set at registration time. Therefore there is a `ISimpleLocalizerFactory` service that will do that for you. The code below shows how you would obtain the normal `ISimpleLocalizer` (shown as `_normalSimpleLoc`) and via the `ISimpleLocalizerFactory` service (shown as `_createdSimpleLoc`).
 
 ```c#
+public class TestController : Controller
 {
-    public class TestController : Controller
-    {
-        private readonly ISimpleLocalizer _normalSimpleLoc;
-        private readonly ISimpleLocalizer _createdSimpleLoc;
+    private readonly ISimpleLocalizer _normalSimpleLoc;
+    private readonly ISimpleLocalizer _createdSimpleLoc;
 
-        public TestController(ISimpleLocalizer normalSimpleLoc,
-              ISimpleLocalizerFactory simplefactory)
-        {
-            _normalSimpleLoc = normalSimpleLoc;
-            _createdSimpleLoc = simplefactory.Create(typeof(TestController));
-        }       
+    public TestController(ISimpleLocalizer normalSimpleLoc,
+          ISimpleLocalizerFactory simplefactory)
+    {
+        _normalSimpleLoc = normalSimpleLoc;
+        _createdSimpleLoc = simplefactory.Create(typeof(TestController));
+    }       
     // rest of code left out
 ```
 
