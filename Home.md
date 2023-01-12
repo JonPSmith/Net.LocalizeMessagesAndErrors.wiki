@@ -16,7 +16,7 @@ All the services in this library work the same:
 
 - If the user's culture matches the culture of your strings (defined at registration), then the default string is returned, e.g send back "Set string"
 - If the user's culture doesn't match the  default string culture, then the .NET's localization service is called to lookup your alternative language version in the correct resource file. 
-    - If the lookup succeeded, then the string would be returned, e.g. if the user's culture is "fi" (French), then it would return the string set, which in my case is "Définir la chaîne".
+    - If the lookup succeeded, then the string would be returned, e.g. if the user's culture is "fi" (generic French), then it would return the string set, which in my case is "Définir la chaîne".
     - If the lookup fails, then it returns the default string (e.g. "set String") and logs a warning with full information where that message / key was triggered. This is better that .NET's localization, which would return the key which might not be very informative. 
 
 The three parts of this library are:
