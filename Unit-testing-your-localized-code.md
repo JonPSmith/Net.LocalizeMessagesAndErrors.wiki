@@ -32,6 +32,8 @@ public void YourTest()
 }
 ``` 
 
+_NOTE: The stub contains a `LastKeyData parameter` that will hold the localize key data. This is useful if you want to check localize keys etc._
+
 ## How to test code using the `IDefaultLocalizer` service
 
 You have two ways to provide a stub for the `IDefaultLocalizer` service. One is a basic stub class called [`StubDefaultLocalizer`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/LocalizeMessagesAndErrors/UnitTestingCode/StubDefaultLocalizer.cs) and a more sophisticated stub called [`StubLocalizeDefaultWithLogging`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/StubClasses/StubLocalizeDefaultWithLogging.Generic.cs) which can log detailed information on every message to a database. 
@@ -59,6 +61,8 @@ public void TestStubDefaultLocalizer()
         "TestStubDefaultLocalizer_MyLocalizeKey");
 }
 ```
+
+_NOTE: The stub contains a `LastKeyData parameter` that will hold the localize key data. This is useful if you want to check localize keys etc._
 
 ## Using the `StubLocalizeDefaultWithLogging` class
 
