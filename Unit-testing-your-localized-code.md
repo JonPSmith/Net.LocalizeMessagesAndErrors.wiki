@@ -131,6 +131,11 @@ Inside the `StubLocalizeDefaultWithLogging` class there are two methods:
 - `ListLocalizationCaptureDb`, which will return all the entries in the database as a list of `LocalizedLog`s.
 - `WipeLocalizationCaptureDb`, which wipes all the entries from the database. If you want to get an overview of the localize data its best to wipe the database and then run all your unit tests. This will ensure you are looking at the latest localization state. 
 
-You don't need these methods as you can do the same with any database access code, but if you want to use these then have a look at the [`LocalizationCaptureCommands`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/UnitCommands/LocalizationCaptureCommands.cs), which are run normally because of the `[RunnableInDebugOnly]`
+You don't need these methods as you can do the same with any database access code, but if you want to use these then have a look at the [`LocalizationCaptureCommands`](https://github.com/JonPSmith/Net.LocalizeMessagesAndErrors/blob/main/Test/UnitCommands/LocalizationCaptureCommands.cs). Because I don't these tests to run normally I:
+
+1. I add the `[RunnableInDebugOnly]` attribute from my [EfCore.TestSupport](https://github.com/JonPSmith/EfCore.TestSupport) library to these methods which tells xUnit to only run this method unless the test is in Debug mode.
+2. I put my normal tests in a top-level folder called `UnitTests` and any manually run tests (I called them _unit commands_) in a top-level folder called `UnitCommands`. That way I can make sure I don't run the unit commands.
+
+_NOTE: If you aren't using my EfCore.TestSupport library then copy the code from [Jimmy Bogard's article](https://lostechies.com//2013/06/20/run-tests-explicitly-in-xunit-net/) that I got it from._
 
 
