@@ -17,7 +17,7 @@ This library allows you to create a _status_ which you can add / manage errors a
    - If there are no errors it returns the value set by the `SetResult<T>` method
    - If there are errors, it returns `default<T>`
 
-_NOTE: The `GenericServices.StatusGeneric`'s [Readme file](https://github.com/JonPSmith/GenericServices.StatusGeneric#readme) shows show examples of how you might use this library in your code.
+_NOTE: The `GenericServices.StatusGeneric`'s [Readme file](https://github.com/JonPSmith/GenericServices.StatusGeneric#readme) shows show examples of how you might use this library in your code._
 
 ## How `StatusGenericLocalizer` adds localization
 
