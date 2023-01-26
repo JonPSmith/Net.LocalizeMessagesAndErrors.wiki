@@ -1,7 +1,7 @@
 ### Articles
 
 - [The challenges this lib overcomes](https://www.thereformedprogrammer.net/improving-the-support-of-multiple-languages-in-net-applications/)
-- [Using this lib to localize your app](https://www.thereformedprogrammer.net/applying-an-improved-multiple-languages-library-to-net-applications/
+- [Using this lib to localize your app](https://www.thereformedprogrammer.net/applying-an-improved-multiple-languages-library-to-net-applications/)
 
 ### General
 
